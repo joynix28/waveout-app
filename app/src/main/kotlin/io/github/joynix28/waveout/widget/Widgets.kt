@@ -145,7 +145,7 @@ abstract class OneWidget(layout: Int, private val program: String?) : Widget(lay
         val mine = Widgets.running && (program == null || Session.now.value.program?.id == program)
         v.setViewVisibility(R.id.sub, if (high > 90 && !mine) View.VISIBLE else View.GONE); v.setViewVisibility(R.id.title, if (high > 60 && wide > 60) View.VISIBLE else View.GONE)
         v.setTextViewText(R.id.title, c.getString(if (mine) R.string.stop else if (program == null) R.string.start else if (program == "dust") R.string.p_dust else R.string.p_water))
-        if (program != null) v.setTextViewText(R.id.sub, c.getString(if (program == "dust") R.string.k_dust else R.string.k_water))
+        if (program != null) v.setTextViewText(R.id.sub, clockText((c.app.store.find(program)?.seconds ?: 60).toFloat()))
         if (mine) Widgets.clock(v, R.id.icon)
         v.setOnClickPendingIntent(android.R.id.background, if (mine) Act.service(c, CleaningService.STOP) else Act.start(c, program))
         v.setContentDescription(android.R.id.background, c.getString(if (mine) R.string.stop else R.string.start))

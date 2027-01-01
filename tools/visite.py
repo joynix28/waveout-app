@@ -15,9 +15,13 @@ def plain(t): return (t or "").replace("\u00a0", " ")
 def sh(*a, t=60): return subprocess.run(["adb", *a], capture_output=True, text=True, timeout=t, errors="replace").stdout
 def shell(c, t=60): return sh("shell", c, t=t)
 def tree():
-    for _ in range(3):
+    for _ in range(5):
         shell("rm -f /sdcard/u.xml; uiautomator dump /sdcard/u.xml"); s = shell("cat /sdcard/u.xml")
-        if s.startswith("<?xml"): return X.fromstring(s)
+        if s.startswith("<?xml"):
+            x = X.fromstring(s); w = [n for n in x.iter("node") if n.get("text") in ("Wait", "Attendre") and n.get("package") == "android"]
+            # Le lanceur du téléphone simulé cale parfois : sa fenêtre cacherait tout le reste.
+            if w: a, b, c, d = map(int, re.findall(r"\d+", w[0].get("bounds"))); shell(f"input tap {(a + c) // 2} {(b + d) // 2}"); time.sleep(2); continue
+            return x
         time.sleep(1)
     return X.Element("x")
 def find(t, last=False):
@@ -31,6 +35,9 @@ def tap(t, last=False, wait=1.5, tries=1):
             a, b, c, d = map(int, re.findall(r"\d+", n.get("bounds"))); shell(f"input tap {(a + c) // 2} {(b + d) // 2}"); time.sleep(wait); return True
         shell("input swipe 540 1700 540 900 300"); time.sleep(1)
     miss.append(t); print("introuvable :", t); return False
+def stop():
+    """Arrête par la touche média : la séance y répond comme à celle d'un casque."""
+    shell("cmd media_session dispatch stop" if API >= 28 else "input keyevent 86"); time.sleep(2)
 def photo(n): time.sleep(.6); (OUT / f"{n}.png").write_bytes(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=60).stdout)
 def down(k=1):
     for _ in range(k): shell("input swipe 540 1800 540 700 400"); time.sleep(1)
@@ -56,9 +63,9 @@ photo("20-seance"); playing = PKG in shell("dumpsys activity services " + PKG + 
 print("service au premier plan :", playing); audio = shell("dumpsys audio | grep -i -A2 'AudioPlaybackConfiguration' | tail -12"); print(audio); vol = shell("dumpsys media.audio_flinger | grep -iE 'Standby|Sample rate' | head"); print(vol)
 if not playing: miss.append("le service ne joue pas")
 shell("cmd statusbar expand-notifications"); time.sleep(2); photo("21-notification"); shell("cmd statusbar collapse"); time.sleep(1)
-tap("Réduire"); photo("22-reduite"); tap("Arrêter"); time.sleep(1.5); photo("23-apres")
+shell("input keyevent 4"); time.sleep(1.5); photo("22-reduite"); stop(); photo("23-apres")
 tap("Programmes", last=True); photo("30-programmes"); tap("Eau", wait=2); photo("31-programme")
-tap("Labo", last=True); photo("40-labo"); tap("Écouter"); time.sleep(2); photo("41-labo-joue"); tap("Arrêter"); down(); photo("42-labo"); down(); photo("43-labo"); down(); photo("44-labo")
+tap("Labo", last=True); photo("40-labo"); tap("Écouter"); time.sleep(2); photo("41-labo-joue"); stop(); down(); photo("42-labo"); down(); photo("43-labo"); down(); photo("44-labo")
 tap("Vérifier", last=True); photo("50-verifier"); down(); photo("51-verifier")
 if tap("Mesurer", tries=3, wait=18): photo("52-mesure")
 tap("Plus", last=True); photo("60-plus")
@@ -74,7 +81,7 @@ for i, t in enumerate(["Téléphone mouillé", "Comment ça marche", "Journal", 
                     if ok: a, b, c, d = map(int, re.findall(r"\d+", ok[-1].get("bounds"))); shell(f"input tap {(a + c) // 2} {(b + d) // 2}"); time.sleep(1.5)
                     else: miss.append("poser " + w); photo("77-poser"); shell("input keyevent 4")
         shell("input keyevent 4"); time.sleep(1.2)
-shell("cmd uimode night yes"); time.sleep(2); up(); tap("Nettoyer", last=True); photo("80-nuit"); tap("Labo", last=True); photo("81-nuit-labo")
+shell(f"am start -W -n {PKG}/.MainActivity"); time.sleep(2); shell("cmd uimode night yes"); time.sleep(2); up(); tap("Nettoyer", last=True); photo("80-nuit"); tap("Labo", last=True); photo("81-nuit-labo")
 shell("input swipe 200 2260 900 2260 900"); photo("82-goutte"); shell("cmd uimode night no")
 shell("wm size 2400x1080"); time.sleep(4); tap("Nettoyer", last=True); photo("83-paysage"); shell("wm size 1600x2560; wm density 280"); time.sleep(4); photo("85-tablette"); shell("wm size reset; wm density reset"); time.sleep(3)
 shell("settings put system font_scale 1.8"); time.sleep(3); tap("Nettoyer", last=True); photo("84-grand-texte"); shell("settings put system font_scale 1.0")

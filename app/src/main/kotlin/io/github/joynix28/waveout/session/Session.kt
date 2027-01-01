@@ -11,8 +11,11 @@ import io.github.joynix28.waveout.sound.Part
 import io.github.joynix28.waveout.sound.Program
 import io.github.joynix28.waveout.sound.Step
 import io.github.joynix28.waveout.sound.Target
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 
 enum class Phase { IDLE, RUNNING, PAUSED }
 
@@ -29,6 +32,8 @@ data class Now(
 object Session {
     internal val state = MutableStateFlow(Now())
     val now: StateFlow<Now> = state
+    /** La même séance sans ce qui bouge vingt fois par seconde : de quoi mettre un écran en page sans le refaire sans cesse. */
+    val calm: Flow<Now> = state.map { it.copy(elapsed = 0f, hz = 0f, part = Part.TONE, outputs = emptyList()) }.distinctUntilChanged()
     val control = Control()
     /** Un programme d'un instant (labo, essai), qui n'est gardé nulle part. */
     @Volatile internal var loose: Program? = null

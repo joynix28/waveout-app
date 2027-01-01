@@ -30,7 +30,7 @@ def card(body, orientation="vertical", gravity="center", pad=12, back="w_card"):
     return f'{HEAD}<LinearLayout {NS} android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="{orientation}" android:gravity="{gravity}" android:padding="{pad}dp" android:background="@drawable/{back}" android:clipToOutline="true">\n{body}\n</LinearLayout>\n'
 
 def one(drawable, title, sub):
-    return card("\n".join([icon("icon", drawable, 28, "w_on_strong"), clock(18, color="w_on_strong"), text("title", f"@string/{title}", 14, "w_on_strong", True, 'android:layout_marginTop="4dp"'), text("sub", f"@string/{sub}" if sub else "", 12, "w_on_strong")]), pad=8, back="w_card_strong")
+    return card("\n".join([icon("icon", drawable, 28, "w_on_strong"), clock(18, color="w_on_strong"), text("title", f"@string/{title}", 14, "w_on_strong", True, 'android:layout_marginTop="4dp"'), text("sub", sub if ":" in sub else f"@string/{sub}", 12, "w_on_strong")]), pad=8, back="w_card_strong")
 
 def column(inner): return f'<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">{inner}</LinearLayout>'
 
@@ -56,8 +56,8 @@ TIMER = f'''<LinearLayout android:id="@+id/timer" android:layout_width="match_pa
 
 # nom, dessin, largeur et hauteur en cases, icône de l'aperçu
 ALL = [
-    ("water", one("ic_drop", "p_water", "k_water"), 1, 1, "ic_drop"),
-    ("dust", one("ic_dust", "p_dust", "k_dust"), 1, 1, "ic_dust"),
+    ("water", one("ic_drop", "p_water", "1:00"), 1, 1, "ic_drop"),
+    ("dust", one("ic_dust", "p_dust", "0:45"), 1, 1, "ic_dust"),
     ("favourite", one("ic_play_arrow", "start", "w_favourite"), 2, 1, "ic_play_arrow"),
     ("timer", card(TIMER), 4, 1, "ic_schedule"),
     ("programs", card(row([cell("p_water", "ic_drop", "p_water"), cell("p_dust", "ic_dust", "p_dust"), cell("p_full", "ic_star", "p_full")]) + row([cell("p_earpiece", "ic_earpiece", "p_earpiece"), cell("p_mesh", "ic_mesh", "p_mesh"), cell("p_gentle", "ic_waves", "p_gentle")]), pad=8), 4, 2, "ic_waves"),

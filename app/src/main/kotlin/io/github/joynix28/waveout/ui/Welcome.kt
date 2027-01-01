@@ -64,7 +64,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun Welcome(onDone: () -> Unit) {
     val ctx = LocalContext.current; val s = ctx.app.settings; val pager = rememberPagerState { 6 }; val scope = rememberCoroutineScope(); val c = MaterialTheme.colorScheme
-    val now by Session.now.collectAsStateWithLifecycle(); val playing = now.phase != Phase.IDLE
+    val now by Session.calm.collectAsStateWithLifecycle(Session.now.value); val playing = now.phase != Phase.IDLE
     fun go(i: Int) { if (playing) Session.stop(); scope.launch { pager.animateScrollToPage(i, animationSpec = Springs.move()) } }
     BackHandler(pager.currentPage > 0) { go(pager.currentPage - 1) }
     Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing), horizontalAlignment = Alignment.CenterHorizontally) {

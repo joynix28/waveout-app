@@ -181,7 +181,8 @@ private fun BuzzBlock() {
 
 /** La séance en grand : le chrono, ce qui se passe, et de quoi régler sans l'arrêter. */
 @Composable
-fun Playing(now: Now, onSmall: () -> Unit) {
+fun Playing(onSmall: () -> Unit) {
+    val now by Session.now.collectAsStateWithLifecycle()
     val ctx = LocalContext.current; val s = ctx.app.settings; val view = LocalView.current; val c = MaterialTheme.colorScheme
     val power by s.power.flow.collectAsStateWithLifecycle(); val keep by s.keepOn.flow.collectAsStateWithLifecycle(); val live by rememberUpdatedState(now); val force by rememberUpdatedState(power)
     DisposableEffect(keep) { view.keepScreenOn = keep; onDispose { view.keepScreenOn = false } }

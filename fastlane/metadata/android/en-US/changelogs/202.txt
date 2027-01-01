@@ -1,0 +1,1 @@
+Lighter during a session. Quick widgets show their duration.

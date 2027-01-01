@@ -73,7 +73,7 @@ fun Root(asked: MutableState<Int>) {
 private fun Main(asked: MutableState<Int>) {
     val s = LocalContext.current.app.settings; val scope = rememberCoroutineScope()
     val pager = rememberPagerState { tabs.size }
-    val now by Session.now.collectAsStateWithLifecycle()
+    val now by Session.calm.collectAsStateWithLifecycle(Session.now.value)
     val playing = now.phase != Phase.IDLE
     /** Le grand écran de la séance peut être réduit ; la fin d'une séance l'affiche jusqu'à ce qu'on le ferme. */
     var small by rememberSaveable { mutableStateOf(false) }; var ended by remember { mutableStateOf<Now?>(null) }
@@ -95,16 +95,16 @@ private fun Main(asked: MutableState<Int>) {
             }
         }
         Column(Modifier.align(if (tall) Alignment.CenterStart else Alignment.BottomCenter).windowInsetsPadding(WindowInsets.safeDrawing).padding(12.dp).widthIn(max = 520.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (!tall) Mini(now, playing && small && !now.quiet, glass) { small = false }
+            if (!tall) Mini(playing && small && !now.quiet, glass) { small = false }
             DropBar(pager, glass, tall, if (tall) Modifier.fillMaxHeight(0.86f) else Modifier.fillMaxWidth())
         }
-        if (tall) Box(Modifier.align(Alignment.BottomEnd).windowInsetsPadding(WindowInsets.safeDrawing).padding(20.dp).widthIn(max = 380.dp)) { Mini(now, playing && small && !now.quiet, glass) { small = false } }
+        if (tall) Box(Modifier.align(Alignment.BottomEnd).windowInsetsPadding(WindowInsets.safeDrawing).padding(20.dp).widthIn(max = 380.dp)) { Mini(playing && small && !now.quiet, glass) { small = false } }
         val shown = playing && !now.quiet && !small
         AnimatedVisibility(shown || ended != null, enter = fadeIn(Springs.fade()) + scaleIn(Springs.move(), 0.92f), exit = fadeOut(Springs.fade()) + scaleOut(Springs.move(), 0.96f)) {
             BackHandler { if (playing) small = true else ended = null }
             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                 val e = ended
-                if (e != null && !playing) Done(e) { ended = null } else Playing(now) { small = true }
+                if (e != null && !playing) Done(e) { ended = null } else Playing { small = true }
             }
         }
     }
@@ -112,9 +112,10 @@ private fun Main(asked: MutableState<Int>) {
 
 /** La séance, réduite au-dessus de la barre. */
 @Composable
-private fun Mini(now: Now, shown: Boolean, glass: Glass, onOpen: () -> Unit) {
+private fun Mini(shown: Boolean, glass: Glass, onOpen: () -> Unit) {
     val c = MaterialTheme.colorScheme
     AnimatedVisibility(shown, enter = slideInVertically(Springs.move()) { it } + fadeIn(), exit = slideOutVertically(Springs.move()) { it } + fadeOut()) {
+        val now by Session.now.collectAsStateWithLifecycle()
         Row(Modifier.fillMaxWidth().glass(glass, 28.dp, c.primaryContainer.copy(alpha = 0.7f), c.primaryContainer).clickable(role = Role.Button, onClick = onOpen).heightIn(min = 64.dp).padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(now.program?.name().orEmpty(), style = MaterialTheme.typography.titleSmall, color = c.onPrimaryContainer, maxLines = 1)

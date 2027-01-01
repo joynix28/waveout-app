@@ -4,5 +4,5 @@
 <ImageView android:id="@+id/icon" android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_drop" android:tint="@color/w_on_strong" android:importantForAccessibility="no" />
 <Chronometer android:id="@+id/clock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="18sp" android:textColor="@color/w_on_strong" android:textStyle="bold" android:fontFeatureSettings="tnum" android:visibility="gone"/>
 <TextView android:id="@+id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/p_water" android:textSize="14sp" android:textColor="@color/w_on_strong" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" android:layout_marginTop="4dp"/>
-<TextView android:id="@+id/sub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/k_water" android:textSize="12sp" android:textColor="@color/w_on_strong"  android:maxLines="1" android:ellipsize="end" />
+<TextView android:id="@+id/sub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1:00" android:textSize="12sp" android:textColor="@color/w_on_strong"  android:maxLines="1" android:ellipsize="end" />
 </LinearLayout>

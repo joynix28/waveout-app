@@ -1,5 +1,12 @@
 # Nouveautés
 
+## 2.0.2
+
+- Plus légère pendant une séance : seul ce qui bouge est redessiné.
+- Les widgets Eau express et Poussière express affichent leur durée.
+
+Vous venez de la 1.0.0 ? Désinstallez-la d'abord : la signature a changé.
+
 ## 2.0.1
 
 - **Widgets réparés** : Chrono, Puissance, Durée, Fréquence et Tableau de bord affichaient « Impossible de charger le widget ».

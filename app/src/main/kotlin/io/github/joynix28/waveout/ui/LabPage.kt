@@ -91,11 +91,11 @@ private fun tidy(hz: Float) = if (hz < 1000) hz.roundToInt().toFloat() else if (
 /** Le labo : composer un son, et l'entendre changer pendant qu'on le règle. */
 @Composable
 fun LabPage() {
-    val ctx = LocalContext.current; val s = ctx.app.settings; val now by Session.now.collectAsStateWithLifecycle(); val scope = rememberCoroutineScope()
+    val ctx = LocalContext.current; val s = ctx.app.settings; val now by Session.now.collectAsStateWithLifecycle(); val calm by Session.calm.collectAsStateWithLifecycle(Session.now.value); val scope = rememberCoroutineScope()
     val hz by s.labHz.flow.collectAsStateWithLifecycle(); val to by s.labTo.flow.collectAsStateWithLifecycle(); val wave by s.labWave.flow.collectAsStateWithLifecycle(); val shape by s.labShape.flow.collectAsStateWithLifecycle()
     val pulse by s.labPulse.flow.collectAsStateWithLifecycle(); val duty by s.labDuty.flow.collectAsStateWithLifecycle(); val period by s.labPeriod.flow.collectAsStateWithLifecycle(); val seconds by s.labSeconds.flow.collectAsStateWithLifecycle()
     val rate by s.rate.flow.collectAsStateWithLifecycle(); val pcm by s.pcm.flow.collectAsStateWithLifecycle(); val target by s.target.flow.collectAsStateWithLifecycle()
-    val mine = now.phase != Phase.IDLE && now.program?.id == Lab.ID
+    val mine = calm.phase != Phase.IDLE && calm.program?.id == Lab.ID
     var typing by remember { mutableStateOf(false) }; var naming by remember { mutableStateOf(false) }
     LaunchedEffect(hz, to, wave, shape, pulse, duty, period, mine) { if (mine) Session.live(Lab.step(s)) }
     fun play() { if (mine) Session.stop() else Session.startLoose(ctx, Lab.program(s), seconds) }

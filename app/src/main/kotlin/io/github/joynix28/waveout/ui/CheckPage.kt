@@ -67,7 +67,7 @@ private val sweepTest = Program("test-sweep", Kind.OWN, listOf(Step(Part.TONE, 2
 /** Vérifier à l'oreille, puis au micro : avant et après un nettoyage. */
 @Composable
 fun CheckPage() {
-    val ctx = LocalContext.current; val s = ctx.app.settings; val now by Session.now.collectAsStateWithLifecycle(); val scope = rememberCoroutineScope(); val c = MaterialTheme.colorScheme
+    val ctx = LocalContext.current; val s = ctx.app.settings; val now by Session.calm.collectAsStateWithLifecycle(Session.now.value); val scope = rememberCoroutineScope(); val c = MaterialTheme.colorScheme
     val swapped by s.swapped.flow.collectAsStateWithLifecycle(); val reference by s.reference.flow.collectAsStateWithLifecycle()
     fun id() = now.program?.id.takeIf { now.phase != Phase.IDLE }
     fun toggle(p: Program) { if (id() == p.id) Session.stop() else Session.startLoose(ctx, p, p.seconds) }
@@ -106,7 +106,7 @@ fun CheckPage() {
         }
         Block(title = stringResource(R.string.hearing)) {
             Small(stringResource(R.string.hearing_sub)); val on = id() == sweepTest.id
-            if (on) { Text(hzText(now.hz), style = MaterialTheme.typography.headlineMedium.copy(fontFeatureSettings = "tnum"), color = c.primary); WaveLine(Modifier, { now.hz }, { 0.6f }) }
+            if (on) { val live by Session.now.collectAsStateWithLifecycle(); Text(hzText(live.hz), style = MaterialTheme.typography.headlineMedium.copy(fontFeatureSettings = "tnum"), color = c.primary); WaveLine(Modifier, { live.hz }, { 0.6f }) }
             SoftButton(stringResource(if (on) R.string.stop else R.string.listen), if (on) R.drawable.ic_close else R.drawable.ic_play_arrow, Modifier.fillMaxWidth()) { toggle(sweepTest) }
         }
     }
