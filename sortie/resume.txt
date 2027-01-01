@@ -1,0 +1,10 @@
+arrêts : 0
+introuvables : ['Eau express', 'Poussière express', 'Mon programme', 'Six programmes', 'Haut-parleurs', 'Chrono', 'Puissance', 'Durée', 'Fréquence', 'Dernière séance', 'Semaine', 'Conseil', 'Tableau de bord']
+service : True
+
+  AudioPlaybackConfiguration piid:95 deviceId:0 type:android.media.SoundPool u/pid:1000/526 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null sessionId:0
+  AudioPlaybackConfiguration piid:103 deviceId:0 type:android.media.SoundPool u/pid:10134/768 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null sessionId:0
+  AudioPlaybackConfiguration piid:111 deviceId:2 type:android.media.AudioTrack u/pid:10145/2510 state:started attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MUSIC flags=0x800 tags= bundle=null sessionId:137
+
+  ducked players piids:
+

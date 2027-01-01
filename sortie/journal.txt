@@ -1,0 +1,547 @@
+01-01 17:27:44.352 I/MediaProvider( 1464): Invalidating LocalCallingIdentity cache for package io.github.joynix28.waveout. Reason: package android.intent.action.PACKAGE_ADDED
+01-01 17:27:44.356 D/MediaPlayerList(  755): Name of package changed: io.github.joynix28.waveout
+01-01 17:27:44.357 I/GsaVoiceInteractionSrv( 1457): O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.joynix28.waveout flg=0x4000010 (has extras) }
+01-01 17:27:45.100 I/ActivityTaskManager(  526): START u0 {flg=0x10000000 cmp=io.github.joynix28.waveout/.MainActivity} from uid 2000
+01-01 17:27:45.163 D/ImsResolver(  964): maybeAddedImsService, packageName: io.github.joynix28.waveout
+01-01 17:27:45.276 D/StartingSurfaceDrawer(  768): addSplashScreen io.github.joynix28.waveout theme=7f0a0009 task=12 suggestType=3
+01-01 17:27:45.546 I/ActivityManager(  526): Start proc 2510:io.github.joynix28.waveout/u0a145 for pre-top-activity {io.github.joynix28.waveout/io.github.joynix28.waveout.MainActivity}
+01-01 17:27:45.577 V/GraphicsEnvironment( 2510): ANGLE Developer option for 'io.github.joynix28.waveout' set to: 'default'
+01-01 17:27:46.730 I/ActivityTaskManager(  526): Displayed io.github.joynix28.waveout/.MainActivity: +1s623ms
+01-01 17:27:46.916 W/InputManager-JNI(  526): Input channel object 'b05bc5c Splash Screen io.github.joynix28.waveout (client)' was disposed without first being removed with the input manager!
+01-01 17:27:51.078 D/ProfileInstaller( 2510): Installing profile for io.github.joynix28.waveout
+01-01 17:27:51.854 W/GCM     ( 1059): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.joynix28.waveout flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+01-01 17:27:51.855 W/GCM     ( 1059): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.joynix28.waveout flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+01-01 17:27:52.421 W/BroadcastQueue(  526): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.joynix28.waveout flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+01-01 17:27:52.421 W/BroadcastQueue(  526): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.joynix28.waveout flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+01-01 17:27:52.421 W/BroadcastQueue(  526): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.joynix28.waveout flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+01-01 17:27:52.421 W/BroadcastQueue(  526): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.joynix28.waveout flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+01-01 17:27:52.421 W/BroadcastQueue(  526): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.joynix28.waveout flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+01-01 17:27:53.079 D/AndroidRuntime( 2995): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:27:53.081 I/AndroidRuntime( 2995): Using default boot image
+01-01 17:27:53.084 I/AndroidRuntime( 2995): Leaving lock profiling enabled
+01-01 17:27:53.278 D/AndroidRuntime( 2995): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:27:54.622 D/AndroidRuntime( 2995): Shutting down VM
+01-01 17:27:55.535 I/ActivityThread( 2510): Schedule relaunch activity: io.github.joynix28.waveout.MainActivity
+01-01 17:27:55.550 D/AudioTrack(  526): createTrack_l(8): AUDIO_OUTPUT_FLAG_FAST denied by server; frameCount 0 -> 4512
+01-01 17:27:58.282 D/AndroidRuntime( 3590): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:27:58.289 I/AndroidRuntime( 3590): Using default boot image
+01-01 17:27:58.289 I/AndroidRuntime( 3590): Leaving lock profiling enabled
+01-01 17:27:58.440 D/AndroidRuntime( 3590): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:27:59.574 D/AndroidRuntime( 3590): Shutting down VM
+01-01 17:28:03.042 D/AndroidRuntime( 3835): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:28:03.044 I/AndroidRuntime( 3835): Using default boot image
+01-01 17:28:03.044 I/AndroidRuntime( 3835): Leaving lock profiling enabled
+01-01 17:28:03.130 D/AndroidRuntime( 3835): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:28:04.159 D/AndroidRuntime( 3835): Shutting down VM
+01-01 17:28:07.519 D/AndroidRuntime( 3961): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:28:07.521 I/AndroidRuntime( 3961): Using default boot image
+01-01 17:28:07.521 I/AndroidRuntime( 3961): Leaving lock profiling enabled
+01-01 17:28:07.597 D/AndroidRuntime( 3961): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:28:09.014 D/AndroidRuntime( 3961): Shutting down VM
+01-01 17:28:12.499 D/AndroidRuntime( 4242): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:28:12.502 I/AndroidRuntime( 4242): Using default boot image
+01-01 17:28:12.502 I/AndroidRuntime( 4242): Leaving lock profiling enabled
+01-01 17:28:12.595 D/AndroidRuntime( 4242): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:28:13.658 D/AndroidRuntime( 4242): Shutting down VM
+01-01 17:28:17.142 D/AndroidRuntime( 4784): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:28:17.146 I/AndroidRuntime( 4784): Using default boot image
+01-01 17:28:17.146 I/AndroidRuntime( 4784): Leaving lock profiling enabled
+01-01 17:28:17.222 D/AndroidRuntime( 4784): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:28:18.049 I/AndroidRuntime( 4989): VM exiting with result code 0, cleanup skipped.
+01-01 17:28:18.269 D/AndroidRuntime( 4784): Shutting down VM
+01-01 17:28:20.452 I/AndroidRuntime( 5140): VM exiting with result code 0, cleanup skipped.
+01-01 17:28:21.800 D/AndroidRuntime( 5231): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:28:21.810 I/AndroidRuntime( 5231): Using default boot image
+01-01 17:28:21.810 I/AndroidRuntime( 5231): Leaving lock profiling enabled
+01-01 17:28:21.903 D/AndroidRuntime( 5231): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:28:22.944 D/AndroidRuntime( 5231): Shutting down VM
+01-01 17:28:25.416 D/AndroidRuntime( 5409): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:28:25.418 I/AndroidRuntime( 5409): Using default boot image
+01-01 17:28:25.418 I/AndroidRuntime( 5409): Leaving lock profiling enabled
+01-01 17:28:25.519 D/AndroidRuntime( 5409): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:28:26.560 D/AndroidRuntime( 5409): Shutting down VM
+01-01 17:28:29.005 D/AndroidRuntime( 5747): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:28:29.013 I/AndroidRuntime( 5747): Using default boot image
+01-01 17:28:29.013 I/AndroidRuntime( 5747): Leaving lock profiling enabled
+01-01 17:28:29.101 D/AndroidRuntime( 5747): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:28:30.144 I/AccessibilityNodeInfoDumper( 5747): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@e1e1; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(264, 2431 - 505, 2468); packageName: io.github.joynix28.waveout; className: android.widget.TextView; text: WaveOut 2.0.3; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+01-01 17:28:30.214 D/AndroidRuntime( 5747): Shutting down VM
+01-01 17:28:32.712 D/AndroidRuntime( 5908): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:28:32.714 I/AndroidRuntime( 5908): Using default boot image
+01-01 17:28:32.714 I/AndroidRuntime( 5908): Leaving lock profiling enabled
+01-01 17:28:32.806 D/AndroidRuntime( 5908): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:28:33.892 D/AndroidRuntime( 5908): Shutting down VM
+01-01 17:28:47.802 D/AndroidRuntime( 6268): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:28:47.804 I/AndroidRuntime( 6268): Using default boot image
+01-01 17:28:47.804 I/AndroidRuntime( 6268): Leaving lock profiling enabled
+01-01 17:28:47.868 D/AndroidRuntime( 6268): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:28:48.899 D/AndroidRuntime( 6268): Shutting down VM
+01-01 17:28:49.770 D/MediaPlayerList(  755): onActiveSessionsChanged: controller: io.github.joynix28.waveout
+01-01 17:28:49.770 I/MediaFocusControl(  526): requestAudioFocus() from uid/pid 10145/2510 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@bec6725fk@6b360fa callingPack=io.github.joynix28.waveout req=4 flags=0x0 sdk=36
+01-01 17:28:49.774 I/MediaPlayerList(  755): Adding wrapped media player: io.github.joynix28.waveout at key: 1
+01-01 17:28:49.792 D/InterruptionStateProvider(  768): No alerting: filtered notification: 0|io.github.joynix28.waveout|1|null|10145
+01-01 17:28:49.795 D/InterruptionStateProvider(  768): No alerting: filtered notification: 0|io.github.joynix28.waveout|1|null|10145
+01-01 17:28:49.798 D/PeopleSpaceWidgetMgr(  768): Sbn doesn't contain valid PeopleTileKey: null/0/io.github.joynix28.waveout
+01-01 17:28:49.820 V/MediaTimeout(  768): processState 0|io.github.joynix28.waveout|1|null|10145: PlaybackState {state=3, position=50, buffered position=0, speed=1.0, updated=106435, actions=519, custom actions=[], active item id=-1, error=null}
+01-01 17:28:49.820 D/MediaResumeListener(  768): Checking for service component for io.github.joynix28.waveout
+01-01 17:28:49.918 W/AudioTrack( 2510): restoreTrack_l(16): dead IAudioTrack, PCM, creating a new one from getTimestampExtended()
+01-01 17:28:49.925 D/MediaSessionService(  526): Media button session is changed to io.github.joynix28.waveout/WaveOut (userId=0)
+01-01 17:28:49.926 I/MediaPlayerList(  755): onMediaKeyEventSessionChanged: token=io.github.joynix28.waveout
+01-01 17:28:49.927 D/MediaPlayerList(  755): setActivePlayer(): setting player to io.github.joynix28.waveout
+01-01 17:28:49.929 D/MediaPlayerList(  755): onActiveSessionsChanged: controller: io.github.joynix28.waveout
+01-01 17:28:49.930 D/MediaPlayerList(  755): Already have a controller for the player: io.github.joynix28.waveout, updating instead
+01-01 17:28:49.936 D/InterruptionStateProvider(  768): No alerting: filtered notification: 0|io.github.joynix28.waveout|1|null|10145
+01-01 17:28:49.936 D/InterruptionStateProvider(  768): No alerting: filtered notification: 0|io.github.joynix28.waveout|1|null|10145
+01-01 17:28:49.950 D/PeopleSpaceWidgetMgr(  768): Sbn doesn't contain valid PeopleTileKey: null/0/io.github.joynix28.waveout
+01-01 17:29:05.929 D/MediaSessionService(  526): Sending KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MEDIA_STOP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=122544, downTime=122544, deviceId=-1, source=0x101, displayId=-1 } to io.github.joynix28.waveout/WaveOut (userId=0)
+01-01 17:29:08.978 D/AndroidRuntime( 6428): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:29:08.981 I/AndroidRuntime( 6428): Using default boot image
+01-01 17:29:08.981 I/AndroidRuntime( 6428): Leaving lock profiling enabled
+01-01 17:29:09.081 D/AndroidRuntime( 6428): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:29:10.103 D/AndroidRuntime( 6428): Shutting down VM
+01-01 17:29:13.427 D/AndroidRuntime( 6495): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:29:13.429 I/AndroidRuntime( 6495): Using default boot image
+01-01 17:29:13.429 I/AndroidRuntime( 6495): Leaving lock profiling enabled
+01-01 17:29:13.495 D/AndroidRuntime( 6495): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:29:14.548 D/AndroidRuntime( 6495): Shutting down VM
+01-01 17:29:18.569 D/AndroidRuntime( 6558): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:29:18.577 I/AndroidRuntime( 6558): Using default boot image
+01-01 17:29:18.577 I/AndroidRuntime( 6558): Leaving lock profiling enabled
+01-01 17:29:18.683 D/AndroidRuntime( 6558): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:29:19.795 D/AndroidRuntime( 6558): Shutting down VM
+01-01 17:29:23.526 D/AndroidRuntime( 6678): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:29:23.530 I/AndroidRuntime( 6678): Using default boot image
+01-01 17:29:23.531 I/AndroidRuntime( 6678): Leaving lock profiling enabled
+01-01 17:29:23.741 D/AndroidRuntime( 6678): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:29:24.811 D/AndroidRuntime( 6678): Shutting down VM
+01-01 17:29:25.774 D/AudioTrack( 2510): stop(17): called with 1692480 frames delivered
+01-01 17:29:25.782 V/MediaTimeout(  768): processState 0|io.github.joynix28.waveout|1|null|10145: PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=142394, actions=519, custom actions=[], active item id=-1, error=null}
+01-01 17:29:25.784 I/MediaFocusControl(  526): requestAudioFocus() from uid/pid 10145/2510 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@bec6725fk@c89742b callingPack=io.github.joynix28.waveout req=4 flags=0x0 sdk=36
+01-01 17:29:25.790 V/MediaTimeout(  768): processState 0|io.github.joynix28.waveout|1|null|10145: PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=142400, actions=519, custom actions=[], active item id=-1, error=null}
+01-01 17:29:25.791 D/InterruptionStateProvider(  768): No alerting: filtered notification: 0|io.github.joynix28.waveout|1|null|10145
+01-01 17:29:25.792 D/InterruptionStateProvider(  768): No alerting: filtered notification: 0|io.github.joynix28.waveout|1|null|10145
+01-01 17:29:25.795 V/AudioMediaPlayerWrapper(  755): trySendMediaUpdate(): Metadata has been updated for io.github.joynix28.waveout
+01-01 17:29:25.796 V/AudioMediaPlayerWrapper(  755): onPlaybackStateChanged(): io.github.joynix28.waveout : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=142394, actions=519, custom actions=[], active item id=-1, error=null}
+01-01 17:29:25.796 W/AudioMediaPlayerWrapper(  755): onPlaybackStateChanged(): io.github.joynix28.waveout tried to update with no new data
+01-01 17:29:25.797 V/AudioMediaPlayerWrapper(  755): trySendMediaUpdate(): Metadata has been updated for io.github.joynix28.waveout
+01-01 17:29:25.797 V/AudioMediaPlayerWrapper(  755): onPlaybackStateChanged(): io.github.joynix28.waveout : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=142400, actions=519, custom actions=[], active item id=-1, error=null}
+01-01 17:29:25.797 W/AudioMediaPlayerWrapper(  755): onPlaybackStateChanged(): io.github.joynix28.waveout tried to update with no new data
+01-01 17:29:25.817 D/PeopleSpaceWidgetMgr(  768): Sbn doesn't contain valid PeopleTileKey: null/0/io.github.joynix28.waveout
+01-01 17:29:25.833 D/InterruptionStateProvider(  768): No alerting: filtered notification: 0|io.github.joynix28.waveout|1|null|10145
+01-01 17:29:25.833 D/InterruptionStateProvider(  768): No alerting: filtered notification: 0|io.github.joynix28.waveout|1|null|10145
+01-01 17:29:25.956 D/PeopleSpaceWidgetMgr(  768): Sbn doesn't contain valid PeopleTileKey: null/0/io.github.joynix28.waveout
+01-01 17:29:26.143 W/AudioTrack( 2510): restoreTrack_l(18): dead IAudioTrack, PCM, creating a new one from getTimestampExtended()
+01-01 17:29:30.648 D/MediaSessionService(  526): Sending KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MEDIA_STOP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=147263, downTime=147263, deviceId=-1, source=0x101, displayId=-1 } to io.github.joynix28.waveout/WaveOut (userId=0)
+01-01 17:29:42.080 D/AndroidRuntime( 6814): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:29:42.084 I/AndroidRuntime( 6814): Using default boot image
+01-01 17:29:42.084 I/AndroidRuntime( 6814): Leaving lock profiling enabled
+01-01 17:29:42.185 D/AndroidRuntime( 6814): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:29:43.489 I/AccessibilityNodeInfoDumper( 6814): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16e24; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(1084, 384 - 1094, 437); packageName: io.github.joynix28.waveout; className: android.widget.TextView; text: Écouteur d'appel; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+01-01 17:29:44.575 D/AndroidRuntime( 6814): Shutting down VM
+01-01 17:29:50.529 D/AndroidRuntime( 6869): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:29:50.531 I/AndroidRuntime( 6869): Using default boot image
+01-01 17:29:50.531 I/AndroidRuntime( 6869): Leaving lock profiling enabled
+01-01 17:29:50.601 D/AndroidRuntime( 6869): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:29:51.623 D/AndroidRuntime( 6869): Shutting down VM
+01-01 17:30:11.404 D/AndroidRuntime( 6940): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:30:11.407 I/AndroidRuntime( 6940): Using default boot image
+01-01 17:30:11.407 I/AndroidRuntime( 6940): Leaving lock profiling enabled
+01-01 17:30:11.479 D/AndroidRuntime( 6940): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:30:12.497 D/AndroidRuntime( 6940): Shutting down VM
+01-01 17:30:18.503 D/AndroidRuntime( 7007): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:30:18.505 I/AndroidRuntime( 7007): Using default boot image
+01-01 17:30:18.505 I/AndroidRuntime( 7007): Leaving lock profiling enabled
+01-01 17:30:18.568 D/AndroidRuntime( 7007): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:30:19.583 I/AccessibilityNodeInfoDumper( 7007): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@19934; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(264, 2431 - 505, 2468); packageName: io.github.joynix28.waveout; className: android.widget.TextView; text: WaveOut 2.0.3; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+01-01 17:30:19.591 D/AndroidRuntime( 7007): Shutting down VM
+01-01 17:30:21.992 D/AndroidRuntime( 7037): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:30:21.994 I/AndroidRuntime( 7037): Using default boot image
+01-01 17:30:21.995 I/AndroidRuntime( 7037): Leaving lock profiling enabled
+01-01 17:30:22.057 D/AndroidRuntime( 7037): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:30:23.074 D/AndroidRuntime( 7037): Shutting down VM
+01-01 17:30:28.750 D/AndroidRuntime( 7097): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:30:28.752 I/AndroidRuntime( 7097): Using default boot image
+01-01 17:30:28.752 I/AndroidRuntime( 7097): Leaving lock profiling enabled
+01-01 17:30:28.819 D/AndroidRuntime( 7097): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:30:29.834 I/AccessibilityNodeInfoDumper( 7097): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1b02d; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(264, 2431 - 505, 2468); packageName: io.github.joynix28.waveout; className: android.widget.TextView; text: WaveOut 2.0.3; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+01-01 17:30:29.842 D/AndroidRuntime( 7097): Shutting down VM
+01-01 17:30:32.246 D/AndroidRuntime( 7129): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:30:32.248 I/AndroidRuntime( 7129): Using default boot image
+01-01 17:30:32.248 I/AndroidRuntime( 7129): Leaving lock profiling enabled
+01-01 17:30:32.315 D/AndroidRuntime( 7129): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:30:33.331 D/AndroidRuntime( 7129): Shutting down VM
+01-01 17:30:38.548 D/AndroidRuntime( 7189): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:30:38.550 I/AndroidRuntime( 7189): Using default boot image
+01-01 17:30:38.550 I/AndroidRuntime( 7189): Leaving lock profiling enabled
+01-01 17:30:38.622 D/AndroidRuntime( 7189): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:30:39.640 I/AccessibilityNodeInfoDumper( 7189): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1bf06; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(264, 2431 - 505, 2468); packageName: io.github.joynix28.waveout; className: android.widget.TextView; text: WaveOut 2.0.3; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+01-01 17:30:39.651 D/AndroidRuntime( 7189): Shutting down VM
+01-01 17:30:42.060 D/AndroidRuntime( 7220): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:30:42.062 I/AndroidRuntime( 7220): Using default boot image
+01-01 17:30:42.062 I/AndroidRuntime( 7220): Leaving lock profiling enabled
+01-01 17:30:42.128 D/AndroidRuntime( 7220): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:30:43.143 D/AndroidRuntime( 7220): Shutting down VM
+01-01 17:30:48.810 D/AndroidRuntime( 7282): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:30:48.812 I/AndroidRuntime( 7282): Using default boot image
+01-01 17:30:48.812 I/AndroidRuntime( 7282): Leaving lock profiling enabled
+01-01 17:30:48.874 D/AndroidRuntime( 7282): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:30:49.894 I/AccessibilityNodeInfoDumper( 7282): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cada; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(264, 2431 - 505, 2468); packageName: io.github.joynix28.waveout; className: android.widget.TextView; text: WaveOut 2.0.3; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+01-01 17:30:49.901 D/AndroidRuntime( 7282): Shutting down VM
+01-01 17:30:52.303 D/AndroidRuntime( 7315): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:30:52.305 I/AndroidRuntime( 7315): Using default boot image
+01-01 17:30:52.305 I/AndroidRuntime( 7315): Leaving lock profiling enabled
+01-01 17:30:52.377 D/AndroidRuntime( 7315): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:30:53.404 D/AndroidRuntime( 7315): Shutting down VM
+01-01 17:30:55.176 D/AndroidRuntime( 7342): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:30:55.178 I/AndroidRuntime( 7342): Using default boot image
+01-01 17:30:55.178 I/AndroidRuntime( 7342): Leaving lock profiling enabled
+01-01 17:30:55.239 D/AndroidRuntime( 7342): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:30:56.267 D/AndroidRuntime( 7342): Shutting down VM
+01-01 17:30:58.680 D/AndroidRuntime( 7377): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:30:58.682 I/AndroidRuntime( 7377): Using default boot image
+01-01 17:30:58.682 I/AndroidRuntime( 7377): Leaving lock profiling enabled
+01-01 17:30:58.749 D/AndroidRuntime( 7377): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:30:59.759 I/AccessibilityNodeInfoDumper( 7377): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cd3b; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(264, -63 - 494, -10); packageName: io.github.joynix28.waveout; className: android.widget.TextView; text: Quick water; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+01-01 17:30:59.785 D/AndroidRuntime( 7377): Shutting down VM
+01-01 17:31:02.118 D/AndroidRuntime( 7407): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:31:02.120 I/AndroidRuntime( 7407): Using default boot image
+01-01 17:31:02.120 I/AndroidRuntime( 7407): Leaving lock profiling enabled
+01-01 17:31:02.185 D/AndroidRuntime( 7407): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:31:03.215 D/AndroidRuntime( 7407): Shutting down VM
+01-01 17:31:05.619 D/AndroidRuntime( 7437): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:31:05.621 I/AndroidRuntime( 7437): Using default boot image
+01-01 17:31:05.621 I/AndroidRuntime( 7437): Leaving lock profiling enabled
+01-01 17:31:05.688 D/AndroidRuntime( 7437): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:31:06.719 D/AndroidRuntime( 7437): Shutting down VM
+01-01 17:31:09.091 D/AndroidRuntime( 7465): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:31:09.093 I/AndroidRuntime( 7465): Using default boot image
+01-01 17:31:09.093 I/AndroidRuntime( 7465): Leaving lock profiling enabled
+01-01 17:31:09.155 D/AndroidRuntime( 7465): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:31:10.180 D/AndroidRuntime( 7465): Shutting down VM
+01-01 17:31:12.442 D/AndroidRuntime( 7494): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:31:12.444 I/AndroidRuntime( 7494): Using default boot image
+01-01 17:31:12.444 I/AndroidRuntime( 7494): Leaving lock profiling enabled
+01-01 17:31:12.505 D/AndroidRuntime( 7494): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:31:13.526 D/AndroidRuntime( 7494): Shutting down VM
+01-01 17:31:15.908 D/AndroidRuntime( 7522): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:31:15.910 I/AndroidRuntime( 7522): Using default boot image
+01-01 17:31:15.910 I/AndroidRuntime( 7522): Leaving lock profiling enabled
+01-01 17:31:15.984 D/AndroidRuntime( 7522): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:31:17.011 D/AndroidRuntime( 7522): Shutting down VM
+01-01 17:31:19.377 D/AndroidRuntime( 7553): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:31:19.378 I/AndroidRuntime( 7553): Using default boot image
+01-01 17:31:19.379 I/AndroidRuntime( 7553): Leaving lock profiling enabled
+01-01 17:31:19.442 D/AndroidRuntime( 7553): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:31:20.469 D/AndroidRuntime( 7553): Shutting down VM
+01-01 17:31:22.837 D/AndroidRuntime( 7582): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:31:22.839 I/AndroidRuntime( 7582): Using default boot image
+01-01 17:31:22.839 I/AndroidRuntime( 7582): Leaving lock profiling enabled
+01-01 17:31:22.901 D/AndroidRuntime( 7582): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:31:23.927 D/AndroidRuntime( 7582): Shutting down VM
+01-01 17:31:26.295 D/AndroidRuntime( 7610): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:31:26.297 I/AndroidRuntime( 7610): Using default boot image
+01-01 17:31:26.297 I/AndroidRuntime( 7610): Leaving lock profiling enabled
+01-01 17:31:26.359 D/AndroidRuntime( 7610): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:31:27.383 D/AndroidRuntime( 7610): Shutting down VM
+01-01 17:31:29.760 D/AndroidRuntime( 7638): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:31:29.762 I/AndroidRuntime( 7638): Using default boot image
+01-01 17:31:29.762 I/AndroidRuntime( 7638): Leaving lock profiling enabled
+01-01 17:31:29.828 D/AndroidRuntime( 7638): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:31:30.848 D/AndroidRuntime( 7638): Shutting down VM
+01-01 17:31:33.218 D/AndroidRuntime( 7667): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:31:33.219 I/AndroidRuntime( 7667): Using default boot image
+01-01 17:31:33.219 I/AndroidRuntime( 7667): Leaving lock profiling enabled
+01-01 17:31:33.284 D/AndroidRuntime( 7667): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:31:34.303 D/AndroidRuntime( 7667): Shutting down VM
+01-01 17:31:36.656 D/AndroidRuntime( 7695): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:31:36.658 I/AndroidRuntime( 7695): Using default boot image
+01-01 17:31:36.658 I/AndroidRuntime( 7695): Leaving lock profiling enabled
+01-01 17:31:36.720 D/AndroidRuntime( 7695): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:31:37.743 D/AndroidRuntime( 7695): Shutting down VM
+01-01 17:31:40.125 D/AndroidRuntime( 7723): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:31:40.127 I/AndroidRuntime( 7723): Using default boot image
+01-01 17:31:40.127 I/AndroidRuntime( 7723): Leaving lock profiling enabled
+01-01 17:31:40.191 D/AndroidRuntime( 7723): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:31:41.212 D/AndroidRuntime( 7723): Shutting down VM
+01-01 17:31:43.587 D/AndroidRuntime( 7752): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:31:43.589 I/AndroidRuntime( 7752): Using default boot image
+01-01 17:31:43.589 I/AndroidRuntime( 7752): Leaving lock profiling enabled
+01-01 17:31:43.657 D/AndroidRuntime( 7752): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:31:44.681 D/AndroidRuntime( 7752): Shutting down VM
+01-01 17:31:47.048 D/AndroidRuntime( 7780): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:31:47.050 I/AndroidRuntime( 7780): Using default boot image
+01-01 17:31:47.050 I/AndroidRuntime( 7780): Leaving lock profiling enabled
+01-01 17:31:47.111 D/AndroidRuntime( 7780): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:31:48.145 D/AndroidRuntime( 7780): Shutting down VM
+01-01 17:31:50.435 D/AndroidRuntime( 7810): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:31:50.437 I/AndroidRuntime( 7810): Using default boot image
+01-01 17:31:50.437 I/AndroidRuntime( 7810): Leaving lock profiling enabled
+01-01 17:31:50.498 D/AndroidRuntime( 7810): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:31:51.520 D/AndroidRuntime( 7810): Shutting down VM
+01-01 17:31:53.790 D/AndroidRuntime( 7838): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:31:53.792 I/AndroidRuntime( 7838): Using default boot image
+01-01 17:31:53.792 I/AndroidRuntime( 7838): Leaving lock profiling enabled
+01-01 17:31:53.855 D/AndroidRuntime( 7838): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:31:54.879 D/AndroidRuntime( 7838): Shutting down VM
+01-01 17:31:57.277 D/AndroidRuntime( 7867): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:31:57.279 I/AndroidRuntime( 7867): Using default boot image
+01-01 17:31:57.279 I/AndroidRuntime( 7867): Leaving lock profiling enabled
+01-01 17:31:57.340 D/AndroidRuntime( 7867): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:31:58.358 D/AndroidRuntime( 7867): Shutting down VM
+01-01 17:32:00.718 D/AndroidRuntime( 7895): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:32:00.720 I/AndroidRuntime( 7895): Using default boot image
+01-01 17:32:00.720 I/AndroidRuntime( 7895): Leaving lock profiling enabled
+01-01 17:32:00.796 D/AndroidRuntime( 7895): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:32:01.832 D/AndroidRuntime( 7895): Shutting down VM
+01-01 17:32:04.146 D/AndroidRuntime( 7924): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:32:04.148 I/AndroidRuntime( 7924): Using default boot image
+01-01 17:32:04.148 I/AndroidRuntime( 7924): Leaving lock profiling enabled
+01-01 17:32:04.210 D/AndroidRuntime( 7924): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:32:05.232 D/AndroidRuntime( 7924): Shutting down VM
+01-01 17:32:07.615 D/AndroidRuntime( 7958): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:32:07.617 I/AndroidRuntime( 7958): Using default boot image
+01-01 17:32:07.617 I/AndroidRuntime( 7958): Leaving lock profiling enabled
+01-01 17:32:07.683 D/AndroidRuntime( 7958): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:32:08.706 D/AndroidRuntime( 7958): Shutting down VM
+01-01 17:32:11.062 D/AndroidRuntime( 7987): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:32:11.064 I/AndroidRuntime( 7987): Using default boot image
+01-01 17:32:11.064 I/AndroidRuntime( 7987): Leaving lock profiling enabled
+01-01 17:32:11.127 D/AndroidRuntime( 7987): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:32:12.147 D/AndroidRuntime( 7987): Shutting down VM
+01-01 17:32:14.511 D/AndroidRuntime( 8034): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:32:14.513 I/AndroidRuntime( 8034): Using default boot image
+01-01 17:32:14.513 I/AndroidRuntime( 8034): Leaving lock profiling enabled
+01-01 17:32:14.573 D/AndroidRuntime( 8034): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:32:15.596 D/AndroidRuntime( 8034): Shutting down VM
+01-01 17:32:17.972 D/AndroidRuntime( 8062): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:32:17.974 I/AndroidRuntime( 8062): Using default boot image
+01-01 17:32:17.974 I/AndroidRuntime( 8062): Leaving lock profiling enabled
+01-01 17:32:18.036 D/AndroidRuntime( 8062): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:32:19.062 D/AndroidRuntime( 8062): Shutting down VM
+01-01 17:32:21.348 D/AndroidRuntime( 8094): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:32:21.350 I/AndroidRuntime( 8094): Using default boot image
+01-01 17:32:21.350 I/AndroidRuntime( 8094): Leaving lock profiling enabled
+01-01 17:32:21.416 D/AndroidRuntime( 8094): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:32:22.434 D/AndroidRuntime( 8094): Shutting down VM
+01-01 17:32:24.804 D/AndroidRuntime( 8121): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:32:24.806 I/AndroidRuntime( 8121): Using default boot image
+01-01 17:32:24.806 I/AndroidRuntime( 8121): Leaving lock profiling enabled
+01-01 17:32:24.872 D/AndroidRuntime( 8121): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:32:25.899 D/AndroidRuntime( 8121): Shutting down VM
+01-01 17:32:28.263 D/AndroidRuntime( 8152): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:32:28.264 I/AndroidRuntime( 8152): Using default boot image
+01-01 17:32:28.264 I/AndroidRuntime( 8152): Leaving lock profiling enabled
+01-01 17:32:28.326 D/AndroidRuntime( 8152): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:32:29.348 D/AndroidRuntime( 8152): Shutting down VM
+01-01 17:32:31.714 D/AndroidRuntime( 8186): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:32:31.717 I/AndroidRuntime( 8186): Using default boot image
+01-01 17:32:31.717 I/AndroidRuntime( 8186): Leaving lock profiling enabled
+01-01 17:32:31.778 D/AndroidRuntime( 8186): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:32:32.803 D/AndroidRuntime( 8186): Shutting down VM
+01-01 17:32:35.155 D/AndroidRuntime( 8215): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:32:35.157 I/AndroidRuntime( 8215): Using default boot image
+01-01 17:32:35.157 I/AndroidRuntime( 8215): Leaving lock profiling enabled
+01-01 17:32:35.223 D/AndroidRuntime( 8215): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:32:36.244 D/AndroidRuntime( 8215): Shutting down VM
+01-01 17:32:38.645 D/AndroidRuntime( 8242): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:32:38.647 I/AndroidRuntime( 8242): Using default boot image
+01-01 17:32:38.647 I/AndroidRuntime( 8242): Leaving lock profiling enabled
+01-01 17:32:38.714 D/AndroidRuntime( 8242): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:32:39.732 D/AndroidRuntime( 8242): Shutting down VM
+01-01 17:32:42.109 D/AndroidRuntime( 8271): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:32:42.111 I/AndroidRuntime( 8271): Using default boot image
+01-01 17:32:42.111 I/AndroidRuntime( 8271): Leaving lock profiling enabled
+01-01 17:32:42.172 D/AndroidRuntime( 8271): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:32:43.194 D/AndroidRuntime( 8271): Shutting down VM
+01-01 17:32:45.552 D/AndroidRuntime( 8299): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:32:45.554 I/AndroidRuntime( 8299): Using default boot image
+01-01 17:32:45.554 I/AndroidRuntime( 8299): Leaving lock profiling enabled
+01-01 17:32:45.627 D/AndroidRuntime( 8299): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:32:46.654 D/AndroidRuntime( 8299): Shutting down VM
+01-01 17:32:49.039 D/AndroidRuntime( 8330): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:32:49.041 I/AndroidRuntime( 8330): Using default boot image
+01-01 17:32:49.041 I/AndroidRuntime( 8330): Leaving lock profiling enabled
+01-01 17:32:49.102 D/AndroidRuntime( 8330): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:32:50.128 D/AndroidRuntime( 8330): Shutting down VM
+01-01 17:32:52.396 D/AndroidRuntime( 8361): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:32:52.398 I/AndroidRuntime( 8361): Using default boot image
+01-01 17:32:52.398 I/AndroidRuntime( 8361): Leaving lock profiling enabled
+01-01 17:32:52.466 D/AndroidRuntime( 8361): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:32:53.520 D/AndroidRuntime( 8361): Shutting down VM
+01-01 17:32:55.928 D/AndroidRuntime( 8389): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:32:55.930 I/AndroidRuntime( 8389): Using default boot image
+01-01 17:32:55.930 I/AndroidRuntime( 8389): Leaving lock profiling enabled
+01-01 17:32:56.000 D/AndroidRuntime( 8389): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:32:57.030 D/AndroidRuntime( 8389): Shutting down VM
+01-01 17:32:59.409 D/AndroidRuntime( 8419): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:32:59.411 I/AndroidRuntime( 8419): Using default boot image
+01-01 17:32:59.411 I/AndroidRuntime( 8419): Leaving lock profiling enabled
+01-01 17:32:59.478 D/AndroidRuntime( 8419): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:33:00.523 D/AndroidRuntime( 8419): Shutting down VM
+01-01 17:33:02.885 D/AndroidRuntime( 8446): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:33:02.887 I/AndroidRuntime( 8446): Using default boot image
+01-01 17:33:02.887 I/AndroidRuntime( 8446): Leaving lock profiling enabled
+01-01 17:33:02.954 D/AndroidRuntime( 8446): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:33:03.983 D/AndroidRuntime( 8446): Shutting down VM
+01-01 17:33:06.370 D/AndroidRuntime( 8474): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:33:06.372 I/AndroidRuntime( 8474): Using default boot image
+01-01 17:33:06.372 I/AndroidRuntime( 8474): Leaving lock profiling enabled
+01-01 17:33:06.434 D/AndroidRuntime( 8474): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:33:07.456 D/AndroidRuntime( 8474): Shutting down VM
+01-01 17:33:09.818 D/AndroidRuntime( 8502): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:33:09.820 I/AndroidRuntime( 8502): Using default boot image
+01-01 17:33:09.820 I/AndroidRuntime( 8502): Leaving lock profiling enabled
+01-01 17:33:09.882 D/AndroidRuntime( 8502): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:33:10.903 D/AndroidRuntime( 8502): Shutting down VM
+01-01 17:33:13.148 D/AndroidRuntime( 8531): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:33:13.150 I/AndroidRuntime( 8531): Using default boot image
+01-01 17:33:13.150 I/AndroidRuntime( 8531): Leaving lock profiling enabled
+01-01 17:33:13.219 D/AndroidRuntime( 8531): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:33:14.255 D/AndroidRuntime( 8531): Shutting down VM
+01-01 17:33:16.653 D/AndroidRuntime( 8559): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:33:16.656 I/AndroidRuntime( 8559): Using default boot image
+01-01 17:33:16.656 I/AndroidRuntime( 8559): Leaving lock profiling enabled
+01-01 17:33:16.717 D/AndroidRuntime( 8559): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:33:17.755 D/AndroidRuntime( 8559): Shutting down VM
+01-01 17:33:20.129 D/AndroidRuntime( 8600): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:33:20.131 I/AndroidRuntime( 8600): Using default boot image
+01-01 17:33:20.131 I/AndroidRuntime( 8600): Leaving lock profiling enabled
+01-01 17:33:20.192 D/AndroidRuntime( 8600): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:33:21.220 D/AndroidRuntime( 8600): Shutting down VM
+01-01 17:33:23.594 D/AndroidRuntime( 8628): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:33:23.596 I/AndroidRuntime( 8628): Using default boot image
+01-01 17:33:23.596 I/AndroidRuntime( 8628): Leaving lock profiling enabled
+01-01 17:33:23.666 D/AndroidRuntime( 8628): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:33:24.698 D/AndroidRuntime( 8628): Shutting down VM
+01-01 17:33:27.097 D/AndroidRuntime( 8657): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:33:27.099 I/AndroidRuntime( 8657): Using default boot image
+01-01 17:33:27.099 I/AndroidRuntime( 8657): Leaving lock profiling enabled
+01-01 17:33:27.169 D/AndroidRuntime( 8657): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:33:28.197 D/AndroidRuntime( 8657): Shutting down VM
+01-01 17:33:30.456 D/AndroidRuntime( 8689): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:33:30.458 I/AndroidRuntime( 8689): Using default boot image
+01-01 17:33:30.458 I/AndroidRuntime( 8689): Leaving lock profiling enabled
+01-01 17:33:30.523 D/AndroidRuntime( 8689): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:33:31.541 D/AndroidRuntime( 8689): Shutting down VM
+01-01 17:33:33.917 D/AndroidRuntime( 8718): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:33:33.919 I/AndroidRuntime( 8718): Using default boot image
+01-01 17:33:33.919 I/AndroidRuntime( 8718): Leaving lock profiling enabled
+01-01 17:33:33.986 D/AndroidRuntime( 8718): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:33:35.008 D/AndroidRuntime( 8718): Shutting down VM
+01-01 17:33:37.369 D/AndroidRuntime( 8747): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:33:37.371 I/AndroidRuntime( 8747): Using default boot image
+01-01 17:33:37.371 I/AndroidRuntime( 8747): Leaving lock profiling enabled
+01-01 17:33:37.434 D/AndroidRuntime( 8747): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:33:38.466 D/AndroidRuntime( 8747): Shutting down VM
+01-01 17:33:40.832 D/AndroidRuntime( 8775): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:33:40.834 I/AndroidRuntime( 8775): Using default boot image
+01-01 17:33:40.834 I/AndroidRuntime( 8775): Leaving lock profiling enabled
+01-01 17:33:40.895 D/AndroidRuntime( 8775): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:33:41.920 D/AndroidRuntime( 8775): Shutting down VM
+01-01 17:33:44.270 D/AndroidRuntime( 8804): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:33:44.272 I/AndroidRuntime( 8804): Using default boot image
+01-01 17:33:44.273 I/AndroidRuntime( 8804): Leaving lock profiling enabled
+01-01 17:33:44.334 D/AndroidRuntime( 8804): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:33:45.359 D/AndroidRuntime( 8804): Shutting down VM
+01-01 17:33:47.722 D/AndroidRuntime( 8832): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:33:47.724 I/AndroidRuntime( 8832): Using default boot image
+01-01 17:33:47.724 I/AndroidRuntime( 8832): Leaving lock profiling enabled
+01-01 17:33:47.787 D/AndroidRuntime( 8832): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:33:48.815 D/AndroidRuntime( 8832): Shutting down VM
+01-01 17:33:51.161 D/AndroidRuntime( 8861): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:33:51.163 I/AndroidRuntime( 8861): Using default boot image
+01-01 17:33:51.163 I/AndroidRuntime( 8861): Leaving lock profiling enabled
+01-01 17:33:51.229 D/AndroidRuntime( 8861): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:33:52.249 D/AndroidRuntime( 8861): Shutting down VM
+01-01 17:33:58.531 D/AndroidRuntime( 8925): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:33:58.532 I/AndroidRuntime( 8925): Using default boot image
+01-01 17:33:58.533 I/AndroidRuntime( 8925): Leaving lock profiling enabled
+01-01 17:33:58.604 D/AndroidRuntime( 8925): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:33:59.620 I/AccessibilityNodeInfoDumper( 8925): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1e79c; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(264, 2431 - 505, 2468); packageName: io.github.joynix28.waveout; className: android.widget.TextView; text: WaveOut 2.0.3; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+01-01 17:33:59.635 D/AndroidRuntime( 8925): Shutting down VM
+01-01 17:34:02.058 D/AndroidRuntime( 8956): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:34:02.060 I/AndroidRuntime( 8956): Using default boot image
+01-01 17:34:02.060 I/AndroidRuntime( 8956): Leaving lock profiling enabled
+01-01 17:34:02.127 D/AndroidRuntime( 8956): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:34:03.161 D/AndroidRuntime( 8956): Shutting down VM
+01-01 17:34:08.818 D/AndroidRuntime( 9018): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:34:08.820 I/AndroidRuntime( 9018): Using default boot image
+01-01 17:34:08.820 I/AndroidRuntime( 9018): Leaving lock profiling enabled
+01-01 17:34:08.890 D/AndroidRuntime( 9018): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:34:09.907 I/AccessibilityNodeInfoDumper( 9018): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1fca6; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(264, 2431 - 505, 2468); packageName: io.github.joynix28.waveout; className: android.widget.TextView; text: WaveOut 2.0.3; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+01-01 17:34:09.915 D/AndroidRuntime( 9018): Shutting down VM
+01-01 17:34:12.327 D/AndroidRuntime( 9052): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:34:12.329 I/AndroidRuntime( 9052): Using default boot image
+01-01 17:34:12.329 I/AndroidRuntime( 9052): Leaving lock profiling enabled
+01-01 17:34:12.390 D/AndroidRuntime( 9052): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:34:13.411 D/AndroidRuntime( 9052): Shutting down VM
+01-01 17:34:18.866 D/AndroidRuntime( 9113): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:34:18.867 I/AndroidRuntime( 9113): Using default boot image
+01-01 17:34:18.868 I/AndroidRuntime( 9113): Leaving lock profiling enabled
+01-01 17:34:18.935 D/AndroidRuntime( 9113): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:34:19.951 I/AccessibilityNodeInfoDumper( 9113): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@20f95; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(264, 2431 - 505, 2468); packageName: io.github.joynix28.waveout; className: android.widget.TextView; text: WaveOut 2.0.3; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+01-01 17:34:19.964 D/AndroidRuntime( 9113): Shutting down VM
+01-01 17:34:22.399 D/AndroidRuntime( 9213): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:34:22.401 I/AndroidRuntime( 9213): Using default boot image
+01-01 17:34:22.401 I/AndroidRuntime( 9213): Leaving lock profiling enabled
+01-01 17:34:22.489 D/AndroidRuntime( 9213): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:34:23.534 D/AndroidRuntime( 9213): Shutting down VM
+01-01 17:34:29.057 D/AndroidRuntime( 9326): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:34:29.059 I/AndroidRuntime( 9326): Using default boot image
+01-01 17:34:29.059 I/AndroidRuntime( 9326): Leaving lock profiling enabled
+01-01 17:34:29.124 D/AndroidRuntime( 9326): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:34:30.141 I/AccessibilityNodeInfoDumper( 9326): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@21fc2; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(264, 2431 - 505, 2468); packageName: io.github.joynix28.waveout; className: android.widget.TextView; text: WaveOut 2.0.3; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+01-01 17:34:30.145 D/AndroidRuntime( 9326): Shutting down VM
+01-01 17:34:32.551 D/AndroidRuntime( 9359): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:34:32.553 I/AndroidRuntime( 9359): Using default boot image
+01-01 17:34:32.553 I/AndroidRuntime( 9359): Leaving lock profiling enabled
+01-01 17:34:32.619 D/AndroidRuntime( 9359): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:34:33.632 I/AccessibilityNodeInfoDumper( 9359): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@21fcc; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(264, 2431 - 505, 2468); packageName: io.github.joynix28.waveout; className: android.widget.TextView; text: WaveOut 2.0.3; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+01-01 17:34:33.654 D/AndroidRuntime( 9359): Shutting down VM
+01-01 17:34:34.534 D/AndroidRuntime( 9383): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:34:34.536 I/AndroidRuntime( 9383): Using default boot image
+01-01 17:34:34.536 I/AndroidRuntime( 9383): Leaving lock profiling enabled
+01-01 17:34:34.599 D/AndroidRuntime( 9383): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:34:35.612 I/AccessibilityNodeInfoDumper( 9383): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@21fd5; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(264, 2431 - 505, 2468); packageName: io.github.joynix28.waveout; className: android.widget.TextView; text: WaveOut 2.0.3; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+01-01 17:34:35.620 D/AndroidRuntime( 9383): Shutting down VM
+01-01 17:34:40.098 I/ActivityTaskManager(  526): START u0 {flg=0x10000000 cmp=io.github.joynix28.waveout/.MainActivity} from uid 2000
+01-01 17:34:46.730 D/AndroidRuntime( 9478): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:34:46.732 I/AndroidRuntime( 9478): Using default boot image
+01-01 17:34:46.732 I/AndroidRuntime( 9478): Leaving lock profiling enabled
+01-01 17:34:46.792 D/AndroidRuntime( 9478): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:34:47.810 D/AndroidRuntime( 9478): Shutting down VM
+01-01 17:34:51.098 D/AndroidRuntime( 9514): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:34:51.100 I/AndroidRuntime( 9514): Using default boot image
+01-01 17:34:51.100 I/AndroidRuntime( 9514): Leaving lock profiling enabled
+01-01 17:34:51.167 D/AndroidRuntime( 9514): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:34:52.181 D/AndroidRuntime( 9514): Shutting down VM
+01-01 17:35:03.276 D/AndroidRuntime( 9586): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:35:03.283 I/AndroidRuntime( 9586): Using default boot image
+01-01 17:35:03.283 I/AndroidRuntime( 9586): Leaving lock profiling enabled
+01-01 17:35:03.413 D/AndroidRuntime( 9586): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:35:04.478 D/AndroidRuntime( 9586): Shutting down VM
+01-01 17:35:17.011 W/InputManager-JNI(  526): Input channel object 'b5859d io.github.joynix28.waveout/io.github.joynix28.waveout.MainActivity (client)' was disposed without first being removed with the input manager!
+01-01 17:35:17.305 I/WindowManager(  526): finishDrawing of relaunch: Window{76bc7c8 u0 io.github.joynix28.waveout/io.github.joynix28.waveout.MainActivity} 309ms
+01-01 17:35:19.984 D/AndroidRuntime( 9705): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 17:35:19.986 I/AndroidRuntime( 9705): Using default boot image
+01-01 17:35:19.986 I/AndroidRuntime( 9705): Leaving lock profiling enabled
+01-01 17:35:20.046 D/AndroidRuntime( 9705): Calling main entry com.android.commands.uiautomator.Launcher
+01-01 17:35:21.074 D/AndroidRuntime( 9705): Shutting down VM
+01-01 17:35:24.455 I/ActivityManager(  526): Force stopping io.github.joynix28.waveout appid=10145 user=0: from pid 9753
+01-01 17:35:24.494 W/InputManager-JNI(  526): Input channel object '76bc7c8 io.github.joynix28.waveout/io.github.joynix28.waveout.MainActivity (client)' was disposed without first being removed with the input manager!
+01-01 17:35:24.499 I/ActivityManager(  526): Killing 2510:io.github.joynix28.waveout/u0a145 (adj 0): stop io.github.joynix28.waveout due to from pid 9753
+01-01 17:35:24.508 W/ActivityTaskManager(  526): Force removing ActivityRecord{485fd30 u0 io.github.joynix28.waveout/.MainActivity t12 f}}: app died, no saved state
+01-01 17:35:24.532 W/AudioMediaPlayerWrapper(  755): The session was destroyed io.github.joynix28.waveout
+01-01 17:35:24.532 D/MediaPlayerList(  755): sessionUpdatedCallback(): packageName: io.github.joynix28.waveout
+01-01 17:35:24.532 D/MediaPlayerList(  755): Removing media player io.github.joynix28.waveout
+01-01 17:35:24.532 D/MediaPlayerList(  755): io.github.joynix28.waveout doesn't have a browse service. Recycle player ID.
+01-01 17:35:24.553 V/ActivityManager(  526): Got obituary of 2510:io.github.joynix28.waveout
+01-01 17:35:24.590 I/ActivityTaskManager(  526): START u0 {flg=0x10000000 cmp=io.github.joynix28.waveout/.MainActivity} from uid 2000
+01-01 17:35:24.702 I/ActivityManager(  526): Start proc 9766:io.github.joynix28.waveout/u0a145 for pre-top-activity {io.github.joynix28.waveout/io.github.joynix28.waveout.MainActivity}
+01-01 17:35:24.814 V/GraphicsEnvironment( 9766): ANGLE Developer option for 'io.github.joynix28.waveout' set to: 'default'
+01-01 17:35:25.566 D/MediaTimeout(  768): Session destroyed for 0|io.github.joynix28.waveout|1|null|10145
+01-01 17:35:26.347 D/PeopleSpaceWidgetMgr(  768): Sbn doesn't contain valid PeopleTileKey: null/0/io.github.joynix28.waveout
+01-01 17:35:26.488 W/WindowManager(  526): Force clearing orientation change: Window{a578e6b u0 io.github.joynix28.waveout/io.github.joynix28.waveout.MainActivity}
+01-01 17:35:26.979 I/WindowManager(  526): Screen frozen for +2s653ms due to Window{a578e6b u0 io.github.joynix28.waveout/io.github.joynix28.waveout.MainActivity}
+01-01 17:35:26.980 I/ActivityTaskManager(  526): Displayed io.github.joynix28.waveout/.MainActivity: +2s383ms
+01-01 17:35:30.163 D/ProfileInstaller( 9766): Skipping profile installation for io.github.joynix28.waveout
