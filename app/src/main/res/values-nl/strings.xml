@@ -207,8 +207,8 @@
     <string name="journal">Geschiedenis</string>
     <string name="journal_sub">Je sessies, dag na dag</string>
     <string name="journal_empty">Je eerste sessie verschijnt hier.</string>
-    <string name="sessions">sessies</string>
-    <string name="total_time">in totaal</string>
+    <string name="sessions">Sessies</string>
+    <string name="total_time">In totaal</string>
     <string name="clear">Geschiedenis wissen</string>
     <string name="clear_sure">Tik nog eens om alles te wissen</string>
     <string name="widgets">Widgets</string>

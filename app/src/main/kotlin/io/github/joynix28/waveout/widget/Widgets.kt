@@ -9,7 +9,6 @@ import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -106,6 +105,9 @@ object Widgets {
         done.value = base + n
     }
 
+    /** Les textes sont posés ici plutôt que laissés au dessin : l'écran d'accueil les lirait dans la langue du téléphone, pas dans celle choisie pour WaveOut. */
+    private val names = mapOf(R.id.t_all to R.id.t_all_text, R.id.t_bottom to R.id.t_bottom_text, R.id.t_top to R.id.t_top_text, R.id.t_ear to R.id.t_ear_text, R.id.p_water to R.id.p_water_text, R.id.p_dust to R.id.p_dust_text, R.id.p_full to R.id.p_full_text, R.id.p_earpiece to R.id.p_earpiece_text, R.id.p_mesh to R.id.p_mesh_text, R.id.p_gentle to R.id.p_gentle_text)
+
     val running get() = Session.now.value.phase != Phase.IDLE
     fun clock(v: RemoteViews, other: Int? = null) {
         val n = Session.now.value; val on = running && n.total > 0
@@ -127,13 +129,14 @@ object Widgets {
         v.setContentDescription(R.id.play, c.getString(if (running) R.string.stop else R.string.start))
     }
     fun speakers(c: Context, v: RemoteViews) = listOf(R.id.t_all to Target.ALL, R.id.t_bottom to Target.BOTTOM, R.id.t_top to Target.TOP, R.id.t_ear to Target.EARPIECE).forEach { (id, t) ->
+        v.setTextViewText(names.getValue(id), c.getString(when (t) { Target.BOTTOM -> R.string.target_bottom_short; Target.TOP -> R.string.target_top_short; Target.EARPIECE -> R.string.target_earpiece_short; else -> R.string.target_all_short }))
         v.setOnClickPendingIntent(id, Act.tap(c, "aim:${t.name}")); v.setInt(id, "setBackgroundResource", if (c.app.settings.target.value == t) R.drawable.w_on_card else R.drawable.w_soft_card)
     }
     fun programs(c: Context, v: RemoteViews, all: List<Pair<Int, String>>) = all.forEach { (id, p) ->
-        val mine = running && Session.now.value.program?.id == p
+        val mine = running && Session.now.value.program?.id == p; v.setTextViewText(names.getValue(id), c.app.store.find(p)?.title(c))
         v.setOnClickPendingIntent(id, if (mine) Act.service(c, CleaningService.STOP) else Act.start(c, p)); v.setInt(id, "setBackgroundResource", if (mine) R.drawable.w_on_card else R.drawable.w_soft_card)
     }
-    fun stepper(c: Context, v: RemoteViews, value: String, minus: String, plus: String) { v.setTextViewText(R.id.value, value); v.setOnClickPendingIntent(R.id.minus, Act.tap(c, minus)); v.setOnClickPendingIntent(R.id.plus, Act.tap(c, plus)) }
+    fun stepper(c: Context, v: RemoteViews, name: Int, value: String, minus: String, plus: String) { v.setTextViewText(R.id.label, c.getString(name)); v.setTextViewText(R.id.value, value); v.setOnClickPendingIntent(R.id.minus, Act.tap(c, minus)); v.setOnClickPendingIntent(R.id.plus, Act.tap(c, plus)) }
 }
 
 /** Un seul grand bouton. Étroit ou bas, il ne garde que l'essentiel. */
@@ -141,7 +144,9 @@ abstract class OneWidget(layout: Int, private val program: String?) : Widget(lay
     override fun fill(c: Context, v: RemoteViews, wide: Int, high: Int) {
         val mine = Widgets.running && (program == null || Session.now.value.program?.id == program)
         v.setViewVisibility(R.id.sub, if (high > 90 && !mine) View.VISIBLE else View.GONE); v.setViewVisibility(R.id.title, if (high > 60 && wide > 60) View.VISIBLE else View.GONE)
-        if (mine) { Widgets.clock(v, R.id.icon); v.setTextViewText(R.id.title, c.getString(R.string.stop)) }
+        v.setTextViewText(R.id.title, c.getString(if (mine) R.string.stop else if (program == null) R.string.start else if (program == "dust") R.string.p_dust else R.string.p_water))
+        if (program != null) v.setTextViewText(R.id.sub, c.getString(if (program == "dust") R.string.k_dust else R.string.k_water))
+        if (mine) Widgets.clock(v, R.id.icon)
         v.setOnClickPendingIntent(android.R.id.background, if (mine) Act.service(c, CleaningService.STOP) else Act.start(c, program))
         v.setContentDescription(android.R.id.background, c.getString(if (mine) R.string.stop else R.string.start))
         if (program == null && !mine) v.setTextViewText(R.id.sub, c.app.store.find(c.app.settings.program.value)?.title(c))
@@ -160,18 +165,18 @@ class ProgramsWidget : Widget(R.layout.w_programs) {
 class SpeakersWidget : Widget(R.layout.w_speakers) { override fun fill(c: Context, v: RemoteViews, wide: Int, high: Int) = Widgets.speakers(c, v) }
 
 class PowerWidget : Widget(R.layout.w_power) {
-    override fun fill(c: Context, v: RemoteViews, wide: Int, high: Int) { Widgets.stepper(c, v, "${(c.app.settings.power.value * 100).roundToInt()} %", "power-", "power+"); Widgets.play(c, v, Act.start(c)) }
+    override fun fill(c: Context, v: RemoteViews, wide: Int, high: Int) { Widgets.stepper(c, v, R.string.power, "${(c.app.settings.power.value * 100).roundToInt()} %", "power-", "power+"); Widgets.play(c, v, Act.start(c)) }
 }
 class DurationWidget : Widget(R.layout.w_duration) {
-    override fun fill(c: Context, v: RemoteViews, wide: Int, high: Int) { Widgets.stepper(c, v, clockText(c.app.settings.seconds.value.toFloat()), "time-", "time+"); Widgets.play(c, v, Act.start(c)) }
+    override fun fill(c: Context, v: RemoteViews, wide: Int, high: Int) { Widgets.stepper(c, v, R.string.duration, clockText(c.app.settings.seconds.value.toFloat()), "time-", "time+"); Widgets.play(c, v, Act.start(c)) }
 }
 class FrequencyWidget : Widget(R.layout.w_frequency) {
-    override fun fill(c: Context, v: RemoteViews, wide: Int, high: Int) { Widgets.stepper(c, v, "${c.app.settings.labHz.value.roundToInt()} Hz", "hz-", "hz+"); Widgets.play(c, v, Act.start(c, Lab.ID)) }
+    override fun fill(c: Context, v: RemoteViews, wide: Int, high: Int) { Widgets.stepper(c, v, R.string.frequency, "${c.app.settings.labHz.value.roundToInt()} Hz", "hz-", "hz+"); Widgets.play(c, v, Act.start(c, Lab.ID)) }
 }
 
 class LastWidget : Widget(R.layout.w_last) {
     override fun fill(c: Context, v: RemoteViews, wide: Int, high: Int) {
-        val p = c.app.store.past.value.firstOrNull()
+        val p = c.app.store.past.value.firstOrNull(); v.setTextViewText(R.id.label, c.getString(R.string.w_last))
         v.setTextViewText(R.id.title, if (p == null) c.getString(R.string.none_yet) else p.title ?: c.app.store.find(p.program)?.title(c) ?: c.getString(R.string.app_name))
         v.setTextViewText(R.id.sub, if (p == null) c.getString(R.string.w_last_empty) else clockText(p.seconds.toFloat()) + " · " + DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, c.resources.configuration.locales[0]).format(Date(p.at)))
         v.setViewVisibility(R.id.label, if (high > 70) View.VISIBLE else View.GONE)
@@ -182,9 +187,9 @@ class LastWidget : Widget(R.layout.w_last) {
 class WeekWidget : Widget(R.layout.w_week) {
     override fun fill(c: Context, v: RemoteViews, wide: Int, high: Int) {
         val days = week(c.app.store.past.value.map { it.at to it.seconds })
-        val night = c.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+        v.setTextViewText(R.id.label, c.getString(R.string.w_week))
         val b = Bitmap.createBitmap(700, 300, Bitmap.Config.ARGB_8888); val g = Canvas(b); val p = Paint(Paint.ANTI_ALIAS_FLAG); val top = (days.max()).coerceAtLeast(60)
-        val strong = c.getColor(R.color.w_strong); val soft = c.getColor(if (night) R.color.w_soft else R.color.w_soft)
+        val strong = c.getColor(R.color.w_strong); val soft = c.getColor(R.color.w_soft)
         days.forEachIndexed { i, s -> val x = i * 100f; p.color = soft; g.drawRoundRect(x + 18, 0f, x + 82, 300f, 32f, 32f, p); if (s > 0) { p.color = strong; g.drawRoundRect(x + 18, 300f - (300f * s / top).coerceAtLeast(64f), x + 82, 300f, 32f, 32f, p) } }
         v.setImageViewBitmap(R.id.chart, b); v.setOnClickPendingIntent(android.R.id.background, Act.open(c, 4))
     }
@@ -203,14 +208,14 @@ class BoardWidget : Widget(R.layout.w_board) {
     override fun fill(c: Context, v: RemoteViews, wide: Int, high: Int) {
         Widgets.timer(c, v, wide); Widgets.speakers(c, v)
         Widgets.programs(c, v, listOf(R.id.p_water to "water", R.id.p_dust to "dust", R.id.p_full to "full"))
-        Widgets.stepper(c, v, "${(c.app.settings.power.value * 100).roundToInt()} %", "power-", "power+")
+        Widgets.stepper(c, v, R.string.power, "${(c.app.settings.power.value * 100).roundToInt()} %", "power-", "power+")
     }
 }
 
 class CheckWidget : Widget(R.layout.w_check) {
-    override fun fill(c: Context, v: RemoteViews, wide: Int, high: Int) { v.setViewVisibility(R.id.sub, View.GONE); v.setViewVisibility(R.id.title, if (high > 60 && wide > 60) View.VISIBLE else View.GONE); v.setOnClickPendingIntent(android.R.id.background, Act.open(c, 3)) }
+    override fun fill(c: Context, v: RemoteViews, wide: Int, high: Int) { v.setTextViewText(R.id.title, c.getString(R.string.w_check)); v.setViewVisibility(R.id.sub, View.GONE); v.setViewVisibility(R.id.title, if (high > 60 && wide > 60) View.VISIBLE else View.GONE); v.setOnClickPendingIntent(android.R.id.background, Act.open(c, 3)) }
 }
 
 class BuzzWidget : Widget(R.layout.w_buzz) {
-    override fun fill(c: Context, v: RemoteViews, wide: Int, high: Int) { v.setTextViewText(R.id.sub, c.getString(c.app.settings.buzz.value.label)); v.setViewVisibility(R.id.title, if (high > 90) View.VISIBLE else View.GONE); v.setOnClickPendingIntent(android.R.id.background, Act.tap(c, "buzz")) }
+    override fun fill(c: Context, v: RemoteViews, wide: Int, high: Int) { v.setTextViewText(R.id.title, c.getString(R.string.vibration)); v.setTextViewText(R.id.sub, c.getString(c.app.settings.buzz.value.label)); v.setViewVisibility(R.id.title, if (high > 90) View.VISIBLE else View.GONE); v.setOnClickPendingIntent(android.R.id.background, Act.tap(c, "buzz")) }
 }

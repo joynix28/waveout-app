@@ -19,7 +19,7 @@ def icon(id, drawable, size=24, color="w_on", extra=""):
     return f'<ImageView android:id="@+id/{id}" android:layout_width="{size}dp" android:layout_height="{size}dp" android:src="@drawable/{drawable}" android:tint="@color/{color}" android:importantForAccessibility="no" {extra}/>'
 
 def round_(id, drawable, label, strong=False, size=48):
-    return f'''<FrameLayout android:id="@+id/{id}" android:layout_width="{size}dp" android:layout_height="{size}dp" android:background="@drawable/{"w_strong" if strong else "w_soft"}" android:contentDescription="@string/{label}">
+    return f'''<FrameLayout android:id="@+id/{id}" android:layout_width="{size}dp" android:layout_height="{size}dp" android:layout_marginStart="6dp" android:background="@drawable/{"w_strong" if strong else "w_soft"}" android:contentDescription="@string/{label}">
     <ImageView android:layout_width="22dp" android:layout_height="22dp" android:layout_gravity="center" android:src="@drawable/{drawable}" android:tint="@color/{"w_on_strong" if strong else "w_on"}" android:importantForAccessibility="no"/>
 </FrameLayout>'''
 
@@ -37,7 +37,7 @@ def column(inner): return f'<LinearLayout android:layout_width="0dp" android:lay
 def stepper(title, value):
     return f'''<LinearLayout android:id="@+id/stepper" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
 {column(text("label", f"@string/{title}", 12, "w_dim") + text("value", value, 20, bold=True))}
-{round_("minus", "ic_minus", "less")}<Space android:layout_width="6dp" android:layout_height="1dp"/>{round_("plus", "ic_add", "greater")}<Space android:layout_width="6dp" android:layout_height="1dp"/>{round_("play", "ic_play_arrow", "start", True)}
+{round_("minus", "ic_minus", "less")}{round_("plus", "ic_add", "greater")}{round_("play", "ic_play_arrow", "start", True)}
 </LinearLayout>'''
 
 def cell(id, drawable, label, back="w_soft_card"):
@@ -51,7 +51,7 @@ SPEAKERS = [cell("t_all", "ic_volume_up", "target_all_short"), cell("t_bottom", 
 
 TIMER = f'''<LinearLayout android:id="@+id/timer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
 {column(text("title", "@string/p_water", 13, "w_dim") + text("ready", "1:00", 24, bold=True) + clock(24))}
-{round_("pause", "ic_pause", "pause")}<Space android:layout_width="6dp" android:layout_height="1dp"/>{round_("more", "ic_add", "more_time")}<Space android:layout_width="6dp" android:layout_height="1dp"/>{round_("play", "ic_play_arrow", "start", True)}
+{round_("pause", "ic_pause", "pause")}{round_("more", "ic_add", "more_time")}{round_("play", "ic_play_arrow", "start", True)}
 </LinearLayout>'''
 
 # nom, dessin, largeur et hauteur en cases, icône de l'aperçu
@@ -68,13 +68,17 @@ ALL = [
     ("last", card("\n".join([text("label", "@string/w_last", 12, "w_dim"), text("title", "@string/p_water", 18, bold=True), text("sub", "@string/k_water", 13, "w_dim")]), gravity="center_vertical"), 2, 1, "ic_history"),
     ("week", card(text("label", "@string/w_week", 12, "w_dim") + '<ImageView android:id="@+id/chart" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="6dp" android:src="@drawable/w_bars" android:scaleType="fitXY" android:contentDescription="@string/w_week"/>', gravity="start"), 3, 2, "ic_report"),
     ("tip", card(f'<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">{icon("icon", "ic_info", 22, "w_strong")}<TextView android:id="@+id/title" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginHorizontal="10dp" android:text="@string/tip_1" android:textSize="14sp" android:textColor="@color/w_on" android:maxLines="5" android:ellipsize="end"/>{round_("plus", "ic_chevron_right", "next")}</LinearLayout>'), 4, 1, "ic_info"),
-    ("board", card(TIMER + '<Space android:layout_width="1dp" android:layout_height="8dp"/>' + row([cell("p_water", "ic_drop", "p_water"), cell("p_dust", "ic_dust", "p_dust"), cell("p_full", "ic_star", "p_full")]) + f'<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingVertical="8dp">{column(text("label", "@string/power", 12, "w_dim") + text("value", "90 %", 20, bold=True))}{round_("minus", "ic_minus", "less")}<Space android:layout_width="6dp" android:layout_height="1dp"/>{round_("plus", "ic_add", "greater")}</LinearLayout>' + row(SPEAKERS)), 4, 4, "ic_widgets"),
+    ("board", card(TIMER + row([cell("p_water", "ic_drop", "p_water"), cell("p_dust", "ic_dust", "p_dust"), cell("p_full", "ic_star", "p_full")]) + f'<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingVertical="8dp">{column(text("label", "@string/power", 12, "w_dim") + text("value", "90 %", 20, bold=True))}{round_("minus", "ic_minus", "less")}{round_("plus", "ic_add", "greater")}</LinearLayout>' + row(SPEAKERS)), 4, 4, "ic_widgets"),
     ("check", one("ic_mic", "w_check", "tab_check"), 2, 1, "ic_mic"),
     ("buzz", one("ic_vibration", "vibration", "buzz_strong"), 2, 1, "ic_vibration"),
 ]
 CELL = {1: 48, 2: 110, 3: 180, 4: 250}
 
+# Ce qu'Android accepte dans un widget ; le reste donne « Impossible de charger le widget » sur le téléphone, sans rien dire à la compilation.
+ADMIS = {"LinearLayout", "FrameLayout", "TextView", "ImageView", "Chronometer"}
 def main():
+    for name, layout, *_ in ALL:
+        if autres := set(re.findall(r"<([A-Z]\w+)", layout)) - ADMIS: raise SystemExit(f"{name} : {autres} est interdit dans un widget")
     for old in list((RES / "layout").glob("w_*.xml")) + list((RES / "xml").glob("w_*.xml")) + list((RES / "drawable").glob("w_see_*.xml")): old.unlink()
     receivers = []
     for name, layout, w, h, pic in ALL:

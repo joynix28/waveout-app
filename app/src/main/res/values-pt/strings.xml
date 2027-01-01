@@ -207,8 +207,8 @@
     <string name="journal">Histórico</string>
     <string name="journal_sub">As suas sessões, dia a dia</string>
     <string name="journal_empty">A sua primeira sessão aparecerá aqui.</string>
-    <string name="sessions">sessões</string>
-    <string name="total_time">no total</string>
+    <string name="sessions">Sessões</string>
+    <string name="total_time">No total</string>
     <string name="clear">Apagar o histórico</string>
     <string name="clear_sure">Toque outra vez para apagar tudo</string>
     <string name="widgets">Widgets</string>

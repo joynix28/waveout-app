@@ -208,7 +208,7 @@
     <string name="journal_sub">Ihre Sitzungen, Tag für Tag</string>
     <string name="journal_empty">Ihre erste Sitzung erscheint hier.</string>
     <string name="sessions">Sitzungen</string>
-    <string name="total_time">insgesamt</string>
+    <string name="total_time">Insgesamt</string>
     <string name="clear">Verlauf löschen</string>
     <string name="clear_sure">Noch einmal tippen, um alles zu löschen</string>
     <string name="widgets">Widgets</string>

@@ -207,8 +207,8 @@
     <string name="journal">Cronologia</string>
     <string name="journal_sub">Le tue sessioni, giorno per giorno</string>
     <string name="journal_empty">La tua prima sessione apparirà qui.</string>
-    <string name="sessions">sessioni</string>
-    <string name="total_time">in totale</string>
+    <string name="sessions">Sessioni</string>
+    <string name="total_time">In totale</string>
     <string name="clear">Cancella la cronologia</string>
     <string name="clear_sure">Tocca ancora per cancellare tutto</string>
     <string name="widgets">Widget</string>

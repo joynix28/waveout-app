@@ -207,8 +207,8 @@
     <string name="journal">History</string>
     <string name="journal_sub">Your sessions, day by day</string>
     <string name="journal_empty">Your first session will show up here.</string>
-    <string name="sessions">sessions</string>
-    <string name="total_time">in total</string>
+    <string name="sessions">Sessions</string>
+    <string name="total_time">In total</string>
     <string name="clear">Clear history</string>
     <string name="clear_sure">Tap again to clear everything</string>
     <string name="widgets">Widgets</string>

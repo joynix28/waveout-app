@@ -1,5 +1,13 @@
 # Nouveautés
 
+## 2.0.1
+
+- **Widgets réparés** : Chrono, Puissance, Durée, Fréquence et Tableau de bord affichaient « Impossible de charger le widget ».
+- Les widgets parlent la langue choisie dans WaveOut, même si le téléphone est dans une autre.
+- En grand texte, les noms de la barre ne sont plus coupés.
+
+Vous venez de la 1.0.0 ? Désinstallez-la d'abord : la signature a changé. Depuis la 2.0.0, la mise à jour s'installe normalement.
+
 ## 2.0.0
 
 L'application est refaite de zéro.

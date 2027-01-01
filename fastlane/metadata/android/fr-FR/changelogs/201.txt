@@ -1,0 +1,1 @@
+Widgets Chrono, Puissance, Durée, Fréquence et Tableau de bord réparés ; ils suivent la langue choisie.

@@ -207,8 +207,8 @@
     <string name="journal">Journal</string>
     <string name="journal_sub">Vos séances, jour par jour</string>
     <string name="journal_empty">Votre première séance s\'affichera ici.</string>
-    <string name="sessions">séances</string>
-    <string name="total_time">en tout</string>
+    <string name="sessions">Séances</string>
+    <string name="total_time">En tout</string>
     <string name="clear">Effacer le journal</string>
     <string name="clear_sure">Toucher encore pour tout effacer</string>
     <string name="widgets">Widgets</string>

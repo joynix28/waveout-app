@@ -75,6 +75,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/langues.py verifier
+      - run: python3 tools/widgets.py && git diff --exit-code app/src/main
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '21' }
       - uses: gradle/actions/setup-gradle@v4

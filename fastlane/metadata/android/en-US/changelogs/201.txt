@@ -1,0 +1,1 @@
+Fixes the Timer, Power, Duration, Frequency and Dashboard widgets, which now follow the chosen language.

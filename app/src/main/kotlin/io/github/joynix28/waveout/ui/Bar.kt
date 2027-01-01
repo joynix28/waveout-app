@@ -83,7 +83,7 @@ fun DropBar(pager: PagerState, glass: Glass, tall: Boolean, modifier: Modifier =
             drawPath(p, Brush.linearGradient(listOf(Color.White.copy(alpha = 0.75f), Color.White.copy(alpha = 0.05f), c.primary.copy(alpha = 0.5f)), Offset.Zero, if (tall) Offset(size.width, 0f) else Offset(0f, size.height)), style = Stroke(1.4.dp.toPx()))
         }
         // Cinq noms côte à côte : au-delà d'un certain grossissement ils seraient coupés, l'icône et TalkBack prennent le relais.
-        val small = (LocalDensity.current.fontScale / 1.15f).coerceAtLeast(1f)
+        val small = LocalDensity.current.fontScale.coerceAtLeast(1f)
         val items: @Composable (Modifier) -> Unit = { m ->
             tabs.forEachIndexed { i, tab ->
                 Column(
