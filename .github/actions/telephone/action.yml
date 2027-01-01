@@ -1,0 +1,27 @@
+name: Téléphone simulé
+description: Allume un téléphone Android simulé, avec le processeur de la machine, et y lance une commande.
+inputs:
+  api: { description: "La version d'Android", default: '36' }
+  processeur: { description: Celui du téléphone, default: x86_64 }
+  calme: { description: Sans les animations du système, default: 'false' }
+  commande: { description: Ce qu'il faut y lancer, required: true }
+runs:
+  using: composite
+  steps:
+    - name: Laisser le téléphone simulé utiliser le processeur
+      shell: bash
+      run: |
+        echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+        sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+    - uses: reactivecircus/android-emulator-runner@v2
+      with:
+        api-level: ${{ inputs.api }}
+        target: google_apis
+        arch: ${{ inputs.processeur }}
+        profile: pixel_7
+        ram-size: 4096M
+        force-avd-creation: true
+        emulator-options: -no-window -gpu swangle_indirect -no-audio -no-boot-anim -no-snapshot -camera-back none
+        disable-animations: ${{ inputs.calme }}
+        # Un veilleur du téléphone simulé survit parfois à l'extinction, et l'étape n'en finit plus.
+        script: ${{ inputs.commande }}; code=$?; killall -INT crashpad_handler 2> /dev/null; exit $code

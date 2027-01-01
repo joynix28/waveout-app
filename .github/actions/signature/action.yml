@@ -1,0 +1,37 @@
+name: Clé de signature
+description: >
+  Android n'accepte une mise à jour que signée par la même clé. Avec les secrets SIGNING_*, c'est la vôtre.
+  Sinon, une clé est créée une fois et gardée dans le cache des Actions (voir key.yml).
+inputs:
+  store: { description: Votre fichier de clés en base64 }
+  store-password: { description: Son mot de passe }
+  alias: { description: Le nom de la clé }
+  password: { description: Le mot de passe de la clé }
+outputs:
+  gardee: { description: "« true » quand la clé vient du cache", value: "${{ steps.found.outputs.cache-hit }}" }
+runs:
+  using: composite
+  steps:
+    - name: Retrouver la clé
+      id: found
+      uses: actions/cache/restore@v4
+      with: { path: .signing, key: signing-good }
+    - name: Préparer la signature
+      shell: bash
+      env: { STORE: "${{ inputs.store }}", STORE_PASSWORD: "${{ inputs.store-password }}", KEY_ALIAS: "${{ inputs.alias }}", KEY_PASSWORD: "${{ inputs.password }}" }
+      run: |
+        set -euo pipefail
+        mkdir -p .signing
+        if [ -n "$STORE" ]; then
+          base64 -d <<< "$STORE" > .signing/own.jks; file=.signing/own.jks
+        else
+          file=.signing/ci.p12
+          if [ ! -f "$file" ]; then
+            openssl rand -hex 24 > .signing/pass
+            keytool -genkeypair -keystore "$file" -storetype PKCS12 -storepass "$(cat .signing/pass)" -alias waveout -keyalg RSA -keysize 4096 -validity 20000 -dname "CN=WaveOut"
+          fi
+          STORE_PASSWORD="$(cat .signing/pass)"; KEY_PASSWORD="$STORE_PASSWORD"; echo "::add-mask::$STORE_PASSWORD"
+          # Une clé garde le nom de son premier jour : on le lui demande.
+          KEY_ALIAS="$(keytool -list -keystore "$file" -storepass "$STORE_PASSWORD" 2> /dev/null | sed -n 's/, .*PrivateKeyEntry.*//p')"; [ -n "$KEY_ALIAS" ]
+        fi
+        printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$file" "$STORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > keystore.properties

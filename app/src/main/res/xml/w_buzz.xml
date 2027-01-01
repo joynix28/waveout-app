@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écrit par tools/widgets.py -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:minWidth="110dp" android:minHeight="48dp" android:targetCellWidth="2" android:targetCellHeight="1" android:minResizeWidth="48dp" android:minResizeHeight="48dp" android:resizeMode="horizontal|vertical" android:updatePeriodMillis="0" android:initialLayout="@layout/w_buzz" android:previewLayout="@layout/w_buzz" android:previewImage="@drawable/w_see_buzz" android:description="@string/wd_buzz" android:widgetCategory="home_screen|keyguard"/>

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><color name="start">#F2F9FC</color><style name="Theme.WaveOut" parent="android:Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/start</item><item name="android:statusBarColor">@android:color/transparent</item><item name="android:navigationBarColor">@android:color/transparent</item><item name="android:windowLightStatusBar">true</item></style></resources>

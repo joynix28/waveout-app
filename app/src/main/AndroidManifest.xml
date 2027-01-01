@@ -1,54 +1,128 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Permissions -->
+    <!-- Aucun accès à internet : rien ne peut sortir du téléphone. -->
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Demandée à la première séance, pour le chrono dans la notification. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Demandée seulement par l'essai au micro. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="false" />
+
+    <uses-sdk tools:overrideLibrary="rikka.shizuku.api, rikka.shizuku.provider, rikka.shizuku.shared, rikka.shizuku.aidl" />
+    <queries><package android:name="moe.shizuku.privileged.api" /></queries>
 
     <application
+        android:name=".App"
         android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:enableOnBackInvokedCallback="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:localeConfig="@xml/locales"
+        android:networkSecurityConfig="@xml/network"
         android:supportsRtl="true"
-        android:theme="@style/Theme.WaveOut">
+        android:theme="@style/Theme.WaveOut"
+        tools:targetApi="36">
 
-        <!-- Main Activity -->
         <activity
             android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density"
             android:exported="true"
+            android:launchMode="singleTask"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" /></intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity>
 
-        <!-- Widget Provider - works on ALL launchers (Samsung, Xiaomi, Honor, Google) -->
-        <receiver
-            android:name=".widget.WaveOutWidget"
-            android:exported="true"
-            android:label="WaveOut Widget">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="io.github.joynix28.waveout.WIDGET_WATER_EJECT" />
-                <action android:name="io.github.joynix28.waveout.WIDGET_DUST_CLEAN" />
-                <action android:name="io.github.joynix28.waveout.WIDGET_STOP" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/waveout_widget_info" />
+        <service android:name=".session.CleaningService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
+
+        <service android:name=".session.WaterTile" android:exported="true" android:icon="@drawable/ic_drop" android:label="@string/p_water" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+        </service>
+        <service android:name=".session.DustTile" android:exported="true" android:icon="@drawable/ic_dust" android:label="@string/p_dust" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+        </service>
+
+        <receiver android:name=".widget.Buttons" android:exported="false" />
+        <!-- widgets -->
+        <receiver android:name=".widget.WaterWidget" android:exported="true" android:label="@string/wn_water">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_water" />
         </receiver>
+        <receiver android:name=".widget.DustWidget" android:exported="true" android:label="@string/wn_dust">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_dust" />
+        </receiver>
+        <receiver android:name=".widget.FavouriteWidget" android:exported="true" android:label="@string/wn_favourite">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_favourite" />
+        </receiver>
+        <receiver android:name=".widget.TimerWidget" android:exported="true" android:label="@string/wn_timer">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_timer" />
+        </receiver>
+        <receiver android:name=".widget.ProgramsWidget" android:exported="true" android:label="@string/wn_programs">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_programs" />
+        </receiver>
+        <receiver android:name=".widget.SpeakersWidget" android:exported="true" android:label="@string/wn_speakers">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_speakers" />
+        </receiver>
+        <receiver android:name=".widget.PowerWidget" android:exported="true" android:label="@string/wn_power">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_power" />
+        </receiver>
+        <receiver android:name=".widget.DurationWidget" android:exported="true" android:label="@string/wn_duration">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_duration" />
+        </receiver>
+        <receiver android:name=".widget.FrequencyWidget" android:exported="true" android:label="@string/wn_frequency">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_frequency" />
+        </receiver>
+        <receiver android:name=".widget.LastWidget" android:exported="true" android:label="@string/wn_last">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_last" />
+        </receiver>
+        <receiver android:name=".widget.WeekWidget" android:exported="true" android:label="@string/wn_week">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_week" />
+        </receiver>
+        <receiver android:name=".widget.TipWidget" android:exported="true" android:label="@string/wn_tip">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_tip" />
+        </receiver>
+        <receiver android:name=".widget.BoardWidget" android:exported="true" android:label="@string/wn_board">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_board" />
+        </receiver>
+        <receiver android:name=".widget.CheckWidget" android:exported="true" android:label="@string/wn_check">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_check" />
+        </receiver>
+        <receiver android:name=".widget.BuzzWidget" android:exported="true" android:label="@string/wn_buzz">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_buzz" />
+        </receiver>        <!-- /widgets -->
 
-        <!-- Widget Service -->
-        <service
-            android:name=".widget.WaveOutWidgetService"
-            android:exported="false"
-            android:foregroundServiceType="mediaPlayback" />
-
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
     </application>
-
 </manifest>

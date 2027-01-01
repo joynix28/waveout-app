@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écrit par tools/widgets.py -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android"><item android:drawable="@drawable/w_card_strong" android:width="96dp" android:height="96dp"/><item android:drawable="@drawable/ic_widgets" android:width="48dp" android:height="48dp" android:gravity="center"/></layer-list>

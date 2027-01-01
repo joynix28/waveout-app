@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écrit par tools/widgets.py -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:minWidth="250dp" android:minHeight="48dp" android:targetCellWidth="4" android:targetCellHeight="1" android:minResizeWidth="180dp" android:minResizeHeight="48dp" android:resizeMode="horizontal|vertical" android:updatePeriodMillis="0" android:initialLayout="@layout/w_frequency" android:previewLayout="@layout/w_frequency" android:previewImage="@drawable/w_see_frequency" android:description="@string/wd_frequency" android:widgetCategory="home_screen|keyguard"/>

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><color name="w_surface">#F2F9FC</color><color name="w_on">#0B1D24</color><color name="w_dim">#40565F</color><color name="w_soft">#DCEBF1</color><color name="w_picked">#9FDDF5</color><color name="w_strong">#00657F</color><color name="w_on_strong">#FFFFFF</color><dimen name="w_corner">24dp</dimen></resources>

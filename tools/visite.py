@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Ouvre l'application sur un téléphone simulé, touche chaque écran et le photographie. S'arrête en erreur si elle se ferme toute seule.
+
+    python3 tools/visite.py <apk> <dossier> <version d'Android>
+"""
+import pathlib, re, subprocess, sys, time
+import xml.etree.ElementTree as X
+APK, OUT, API = sys.argv[1], pathlib.Path(sys.argv[2]), int(sys.argv[3]); PKG = "io.github.joynix28.waveout"; OUT.mkdir(parents=True, exist_ok=True); miss = []
+def sh(*a, t=60): return subprocess.run(["adb", *a], capture_output=True, text=True, timeout=t, errors="replace").stdout
+def shell(c, t=60): return sh("shell", c, t=t)
+def tree():
+    for _ in range(3):
+        shell("uiautomator dump /sdcard/u.xml"); s = shell("cat /sdcard/u.xml")
+        if s.startswith("<?xml"): return X.fromstring(s)
+        time.sleep(1)
+    return X.Element("x")
+def find(t, last=False):
+    r = [n for n in tree().iter("node") if t in (n.get("text"), n.get("content-desc"))]
+    return r[-1 if last else 0] if r else None
+def tap(t, last=False, wait=1.5, tries=1):
+    for _ in range(tries):
+        n = find(t, last)
+        if n is not None:
+            a, b, c, d = map(int, re.findall(r"\d+", n.get("bounds"))); shell(f"input tap {(a + c) // 2} {(b + d) // 2}"); time.sleep(wait); return True
+        shell("input swipe 540 1700 540 900 300"); time.sleep(1)
+    miss.append(t); print("introuvable :", t); return False
+def photo(n): time.sleep(.6); (OUT / f"{n}.png").write_bytes(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=60).stdout)
+def down(k=1):
+    for _ in range(k): shell("input swipe 540 1800 540 700 400"); time.sleep(1)
+def up():
+    for _ in range(5): shell("input swipe 540 700 540 2000 150")
+    time.sleep(1)
+sh("install", "-r", APK, t=180); shell("logcat -c"); shell("settings put system screen_off_timeout 1800000")
+if API >= 33: shell(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS"); shell(f"cmd locale set-app-locales {PKG} --locales fr")
+shell(f"pm grant {PKG} android.permission.RECORD_AUDIO")
+shell(f"am start -W -n {PKG}/.MainActivity"); time.sleep(6)
+if API < 33: tap("Français")
+photo("00-bienvenue")
+for i in range(1, 6): tap("Suivant"); photo(f"0{i}-didacticiel")
+tap("C'est parti"); photo("10-nettoyer"); down(); photo("11-nettoyer"); down(); photo("12-nettoyer"); up()
+n = [x for x in tree().iter("node") if (x.get("text") or "").startswith("Démarrer")]
+if n: a, b, c, d = map(int, re.findall(r"\d+", n[0].get("bounds"))); shell(f"input tap {(a + c) // 2} {(b + d) // 2}"); time.sleep(6)
+else: miss.append("Démarrer")
+photo("20-seance"); playing = PKG in shell("dumpsys activity services " + PKG + " | grep -i isForeground=true") or "isForeground=true" in shell(f"dumpsys activity services {PKG}")
+print("service au premier plan :", playing); audio = shell("dumpsys audio | grep -i -A2 'AudioPlaybackConfiguration' | tail -12"); print(audio); vol = shell("dumpsys media.audio_flinger | grep -iE 'Standby|Sample rate' | head"); print(vol)
+if not playing: miss.append("le service ne joue pas")
+shell("cmd statusbar expand-notifications"); time.sleep(2); photo("21-notification"); shell("cmd statusbar collapse"); time.sleep(1)
+tap("Réduire"); photo("22-reduite"); tap("Arrêter"); time.sleep(1.5); photo("23-apres")
+tap("Programmes", last=True); photo("30-programmes"); tap("Eau", wait=2); photo("31-programme")
+tap("Labo", last=True); photo("40-labo"); tap("Écouter"); time.sleep(2); photo("41-labo-joue"); tap("Arrêter"); down(); photo("42-labo"); down(); photo("43-labo"); down(); photo("44-labo")
+tap("Vérifier", last=True); photo("50-verifier"); down(); photo("51-verifier")
+if tap("Mesurer", tries=3, wait=18): photo("52-mesure")
+tap("Plus", last=True); photo("60-plus")
+for i, t in enumerate(["Téléphone mouillé", "Comment ça marche", "Journal", "Widgets", "Apparence et langue", "Séance et volume", "Mode Shizuku", "À propos"]):
+    up()
+    if tap(t, tries=3): photo(f"7{i}-{t.split()[0].lower()}"); shell("input keyevent 4"); time.sleep(1.2)
+shell("cmd uimode night yes"); time.sleep(2); up(); tap("Nettoyer", last=True); photo("80-nuit"); tap("Labo", last=True); photo("81-nuit-labo")
+shell("input swipe 200 2260 900 2260 900"); photo("82-goutte"); shell("cmd uimode night no")
+shell("settings put system accelerometer_rotation 0; settings put system user_rotation 1"); time.sleep(3); photo("83-paysage"); shell("settings put system user_rotation 0"); time.sleep(2)
+shell("settings put system font_scale 1.8"); time.sleep(3); tap("Nettoyer", last=True); photo("84-grand-texte"); shell("settings put system font_scale 1.0")
+log = sh("logcat", "-d", "-v", "time", t=60); (OUT / "journal.txt").write_text("\n".join(l for l in log.splitlines() if re.search(r"waveout|AndroidRuntime|FATAL|ANR in|AudioTrack|RemoteViews", l, re.I))[-400000:])
+dead = [m.start() for m in re.finditer(r"FATAL EXCEPTION|ANR in " + re.escape(PKG), log)]; mine = [log[i:i + 2500] for i in dead if PKG in log[i:i + 600]]
+(OUT / "resume.txt").write_text("arrêts : %d\nintrouvables : %s\nservice : %s\n\n%s\n%s" % (len(mine), miss, playing, audio, "\n\n".join(mine)))
+print((OUT / "resume.txt").read_text()); sys.exit(1 if mine else 0)

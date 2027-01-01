@@ -1,0 +1,106 @@
+name: Compilation
+
+# L'APK d'abord, pour pouvoir l'essayer tout de suite ; les essais la vérifient pendant ce temps.
+#   apk      l'application, compilée et signée
+#   publier  sur « main », quand versionName change dans app/build.gradle.kts
+#   essais   les calculs du son, et les phrases dans chaque langue
+#   ecrans   l'application ouverte et photographiée sur plusieurs versions d'Android
+on:
+  push: { branches: ['**'], paths-ignore: ['**.md', 'docs/**', 'fastlane/**'] }
+  pull_request:
+  workflow_dispatch:
+concurrency: { group: "build-${{ github.ref }}", cancel-in-progress: false }
+permissions: { contents: read }
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs: { version: "${{ steps.apk.outputs.version }}", new: "${{ steps.apk.outputs.new }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: ./.github/actions/signature
+        id: signature
+        if: github.event_name != 'pull_request' && github.ref_name == 'main'
+        with: { store: "${{ secrets.SIGNING_KEYSTORE_BASE64 }}", store-password: "${{ secrets.SIGNING_STORE_PASSWORD }}", alias: "${{ secrets.SIGNING_KEY_ALIAS }}", password: "${{ secrets.SIGNING_KEY_PASSWORD }}" }
+      - name: Compiler
+        run: |
+          chmod +x gradlew
+          set -o pipefail
+          ./gradlew :app:assembleRelease 2>&1 | tee build.log || { grep -E '^e: |error:|ERROR|What went wrong' -A3 build.log | head -80 | sed 's/^/::error::/' ; exit 1; }
+      - name: Garder la clé de signature
+        if: github.event_name != 'pull_request' && github.ref_name == 'main' && steps.signature.outputs.gardee != 'true'
+        uses: actions/cache/save@v4
+        with: { path: .signing, key: signing-good }
+      - name: Ranger l'APK
+        id: apk
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          set -euo pipefail
+          rm -f keystore.properties
+          version="$(sed -n 's/^ *versionName = "\([^"]*\)".*/\1/p' app/build.gradle.kts)"
+          mkdir -p dist; cp app/build/outputs/apk/release/app-release.apk "dist/waveout-$version.apk"
+          tool="$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)"
+          "$tool" verify --print-certs "dist/waveout-$version.apk" | sed -n 's/.*certificate SHA-256 digest: //p' | head -1 | tee dist/signature-sha256.txt
+          # Signée par une autre clé, elle ne s'installerait sur aucun téléphone par-dessus la précédente.
+          if [ "$GITHUB_REF_NAME" = main ] && [ -f .github/signature.txt ] && ! grep -q "$(cat dist/signature-sha256.txt)" .github/signature.txt; then echo "::error::la clé de signature a changé"; exit 1; fi
+          # La promesse de l'application : aucun accès à internet.
+          if "$(dirname "$tool")/aapt2" dump permissions "dist/waveout-$version.apk" | grep -q 'android.permission.INTERNET'; then echo "::error::l'application demande internet"; exit 1; fi
+          (cd dist && sha256sum *.apk | tee sha256.txt); ls -la dist
+          new=false; if [ "$GITHUB_REF_NAME" = main ] && ! gh release view "v$version" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then new=true; fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"; echo "new=$new" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: waveout, path: dist/ }
+
+  publier:
+    needs: apk
+    if: needs.apk.outputs.new == 'true'
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: waveout, path: dist }
+      - env: { GH_TOKEN: "${{ github.token }}", V: "${{ needs.apk.outputs.version }}" }
+        run: |
+          awk -v v="$V" '$0 ~ "^## " v {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
+          gh release create "v$V" dist/*.apk dist/sha256.txt --target "$GITHUB_SHA" --title "WaveOut $V" --notes-file notes.md --latest
+
+  essais:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/langues.py verifier
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: |
+          chmod +x gradlew; set -o pipefail
+          ./gradlew :app:testDebugUnitTest 2>&1 | tee build.log || { grep -E '^e: |FAILED|Error|at SoundTest' build.log | head -40 | sed 's/^/::error::/'; exit 1; }
+
+  ecrans:
+    needs: apk
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: { contents: write }
+    strategy: { fail-fast: false, matrix: { include: [{ api: 28 }, { api: 31 }, { api: 34 }, { api: 36 }] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: waveout, path: dist }
+      - uses: ./.github/actions/telephone
+        with: { api: "${{ matrix.api }}", commande: "python3 tools/visite.py dist/waveout-${{ needs.apk.outputs.version }}.apk sortie ${{ matrix.api }}" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "ecrans-${{ matrix.api }}", path: sortie/, if-no-files-found: ignore }
+      # Les photos restent consultables sans télécharger d'archive, sur une branche à part, refaite à chaque fois.
+      - if: always()
+        run: |
+          [ -d sortie ] || exit 0
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git checkout --orphan photos; git rm -rfq --cached . ; git add -f sortie; git commit -qm "Écrans, Android ${{ matrix.api }}"; git push -f origin "HEAD:photos-${{ matrix.api }}"

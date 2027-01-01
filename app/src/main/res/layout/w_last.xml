@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écrit par tools/widgets.py -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:padding="12dp" android:background="@drawable/w_card" android:clipToOutline="true">
+<TextView android:id="@+id/label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/w_last" android:textSize="12sp" android:textColor="@color/w_dim"  android:maxLines="1" android:ellipsize="end" />
+<TextView android:id="@+id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/p_water" android:textSize="18sp" android:textColor="@color/w_on" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" />
+<TextView android:id="@+id/sub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/k_water" android:textSize="13sp" android:textColor="@color/w_dim"  android:maxLines="1" android:ellipsize="end" />
+</LinearLayout>

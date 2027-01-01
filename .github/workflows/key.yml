@@ -1,0 +1,16 @@
+name: Garder la clé de signature
+
+# GitHub jette les caches que personne ne lit pendant sept jours, et la clé qui signe l'application est
+# dans l'un d'eux. Sans elle, aucune mise à jour ne s'installerait. Lue deux fois par semaine.
+# Pour ne plus en dépendre : enregistrer les secrets SIGNING_* du dépôt.
+on:
+  schedule: [{ cron: '23 5 * * 2,5' }]
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  key:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/cache/restore@v4
+        with: { path: .signing, key: signing-good, fail-on-cache-miss: true }
