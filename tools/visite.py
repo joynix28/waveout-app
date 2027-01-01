@@ -2,11 +2,16 @@
 # SPDX-License-Identifier: MIT
 """Ouvre l'application sur un téléphone simulé, touche chaque écran et le photographie. S'arrête en erreur si elle se ferme toute seule.
 
-    python3 tools/visite.py <apk> <dossier> <version d'Android>
+    python3 tools/visite.py <apk> <dossier> <version d'Android> [langue]
 """
 import pathlib, re, subprocess, sys, time
 import xml.etree.ElementTree as X
 APK, OUT, API = sys.argv[1], pathlib.Path(sys.argv[2]), int(sys.argv[3]); PKG = "io.github.joynix28.waveout"; OUT.mkdir(parents=True, exist_ok=True); miss = []
+LANG = sys.argv[4] if len(sys.argv) > 4 else "fr"
+def texts(l): return dict(n.split(" = ", 1) for n in (pathlib.Path(__file__).parent / f"langues/{l}.txt").read_text("utf-8").splitlines() if " = " in n)
+FR, HERE = texts("fr"), texts(LANG); SAME = {v: HERE[k] for k, v in reversed(FR.items())}
+def tr(t): return SAME.get(t, t)
+def plain(t): return (t or "").replace("\u00a0", " ")
 def sh(*a, t=60): return subprocess.run(["adb", *a], capture_output=True, text=True, timeout=t, errors="replace").stdout
 def shell(c, t=60): return sh("shell", c, t=t)
 def tree():
@@ -16,7 +21,8 @@ def tree():
         time.sleep(1)
     return X.Element("x")
 def find(t, last=False):
-    r = [n for n in tree().iter("node") if t in (n.get("text"), n.get("content-desc"))]
+    t = tr(t)
+    r = [n for n in tree().iter("node") if t in (plain(n.get("text")), plain(n.get("content-desc")))]
     return r[-1 if last else 0] if r else None
 def tap(t, last=False, wait=1.5, tries=1):
     for _ in range(tries):
@@ -31,15 +37,17 @@ def down(k=1):
 def up():
     for _ in range(5): shell("input swipe 540 700 540 2000 150")
     time.sleep(1)
-sh("install", "-r", APK, t=180); shell("logcat -c"); shell("settings put system screen_off_timeout 1800000")
-if API >= 33: shell(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS"); shell(f"cmd locale set-app-locales {PKG} --locales fr")
+sh("install", "-r", APK, t=180); shell("logcat -c"); shell("settings put system screen_off_timeout 1800000"); shell("settings put global hide_error_dialogs 1")
+if API >= 33: shell(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS"); shell(f"cmd locale set-app-locales {PKG} --locales {LANG}")
 shell(f"pm grant {PKG} android.permission.RECORD_AUDIO")
 shell(f"am start -W -n {PKG}/.MainActivity"); time.sleep(6)
-if API < 33: tap("Français")
+if API < 33: tap({"fr": "Français", "en": "English"}[LANG])
 photo("00-bienvenue")
 for i in range(1, 6): tap("Suivant"); photo(f"0{i}-didacticiel")
-tap("C'est parti"); photo("10-nettoyer"); down(); photo("11-nettoyer"); down(); photo("12-nettoyer"); up()
-n = [x for x in tree().iter("node") if (x.get("text") or "").startswith("Démarrer")]
+tap("C'est parti"); tap("Plus", last=True)
+if API >= 31 and tap("Apparence et langue", tries=2): tap("Couleurs du fond d'écran"); shell("input keyevent 4"); time.sleep(1)
+shell("input keyevent 4"); time.sleep(1.5); photo("10-nettoyer"); down(); photo("11-nettoyer"); down(); photo("12-nettoyer"); up()
+n = [x for x in tree().iter("node") if (x.get("text") or "").startswith(tr("Démarrer"))]
 if n: a, b, c, d = map(int, re.findall(r"\d+", n[0].get("bounds"))); shell(f"input tap {(a + c) // 2} {(b + d) // 2}"); time.sleep(6)
 else: miss.append("Démarrer")
 photo("20-seance"); playing = PKG in shell("dumpsys activity services " + PKG + " | grep -i isForeground=true") or "isForeground=true" in shell(f"dumpsys activity services {PKG}")
@@ -54,11 +62,22 @@ if tap("Mesurer", tries=3, wait=18): photo("52-mesure")
 tap("Plus", last=True); photo("60-plus")
 for i, t in enumerate(["Téléphone mouillé", "Comment ça marche", "Journal", "Widgets", "Apparence et langue", "Séance et volume", "Mode Shizuku", "À propos"]):
     up()
-    if tap(t, tries=3): photo(f"7{i}-{t.split()[0].lower()}"); shell("input keyevent 4"); time.sleep(1.2)
+    if tap(t, tries=3):
+        if find(tr("Retour")) is None: print("pas ouvert du premier coup :", t); tap(t)
+        photo(f"7{i}")
+        if t == "Widgets":
+            for w in ("Tableau de bord", "Chrono", "Puissance", "Eau express", "Poussière express", "Semaine", "Six programmes", "Haut-parleurs", "Conseil", "Dernière séance", "Mon programme", "Fréquence"):
+                if tap(w, tries=4):
+                    ok = [x for x in tree().iter("node") if re.match(r"(?i)(add|ajouter)( |$)", x.get("text") or "") and x.get("package") != PKG]
+                    if ok: a, b, c, d = map(int, re.findall(r"\d+", ok[-1].get("bounds"))); shell(f"input tap {(a + c) // 2} {(b + d) // 2}"); time.sleep(1.5)
+                    else: miss.append("poser " + w); photo("77-poser"); shell("input keyevent 4")
+        shell("input keyevent 4"); time.sleep(1.2)
 shell("cmd uimode night yes"); time.sleep(2); up(); tap("Nettoyer", last=True); photo("80-nuit"); tap("Labo", last=True); photo("81-nuit-labo")
 shell("input swipe 200 2260 900 2260 900"); photo("82-goutte"); shell("cmd uimode night no")
-shell("settings put system accelerometer_rotation 0; settings put system user_rotation 1"); time.sleep(3); photo("83-paysage"); shell("settings put system user_rotation 0"); time.sleep(2)
+shell("cmd window user-rotation lock 1; wm user-rotation lock 1; settings put system accelerometer_rotation 0; settings put system user_rotation 1"); time.sleep(4); photo("83-paysage"); shell("cmd window user-rotation lock 0; wm user-rotation lock 0; settings put system user_rotation 0"); time.sleep(2)
 shell("settings put system font_scale 1.8"); time.sleep(3); tap("Nettoyer", last=True); photo("84-grand-texte"); shell("settings put system font_scale 1.0")
+shell("input keyevent 3"); time.sleep(2)
+for i in range(4): photo(f"9{i}-accueil"); shell("input swipe 900 1100 150 1100 200"); time.sleep(1.5)
 log = sh("logcat", "-d", "-v", "time", t=60); (OUT / "journal.txt").write_text("\n".join(l for l in log.splitlines() if re.search(r"waveout|AndroidRuntime|FATAL|ANR in|AudioTrack|RemoteViews", l, re.I))[-400000:])
 dead = [m.start() for m in re.finditer(r"FATAL EXCEPTION|ANR in " + re.escape(PKG), log)]; mine = [log[i:i + 2500] for i in dead if PKG in log[i:i + 600]]
 (OUT / "resume.txt").write_text("arrêts : %d\nintrouvables : %s\nservice : %s\n\n%s\n%s" % (len(mine), miss, playing, audio, "\n\n".join(mine)))

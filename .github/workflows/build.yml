@@ -88,13 +88,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions: { contents: write }
-    strategy: { fail-fast: false, matrix: { include: [{ api: 28 }, { api: 31 }, { api: 34 }, { api: 36 }] } }
+    strategy: { fail-fast: false, matrix: { include: [{ api: 28, langue: fr }, { api: 31, langue: fr }, { api: 34, langue: fr }, { api: 35, langue: en }, { api: 36, langue: fr }] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: waveout, path: dist }
       - uses: ./.github/actions/telephone
-        with: { api: "${{ matrix.api }}", commande: "python3 tools/visite.py dist/waveout-${{ needs.apk.outputs.version }}.apk sortie ${{ matrix.api }}" }
+        with: { api: "${{ matrix.api }}", commande: "python3 tools/visite.py dist/waveout-${{ needs.apk.outputs.version }}.apk sortie ${{ matrix.api }} ${{ matrix.langue }}" }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "ecrans-${{ matrix.api }}", path: sortie/, if-no-files-found: ignore }

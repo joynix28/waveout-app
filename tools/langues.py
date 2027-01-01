@@ -11,6 +11,8 @@ def lire(l):
     d = {}
     for n in (ICI / f"langues/{l}.txt").read_text("utf-8").splitlines():
         if n.strip() and not n.startswith("#"): k, v = n.split(" = ", 1); d[k.strip()] = v.strip()
+    # En français, rien ne doit séparer un mot de sa ponctuation double ni de ses guillemets.
+    if l == "fr": d = {k: re.sub(r" (?=[:;!?»%])", "\u00a0", v).replace("« ", "«\u00a0").replace("%1$s Hz", "%1$s\u00a0Hz") for k, v in d.items()}
     return d
 toutes = {f.stem: lire(f.stem) for f in (ICI / "langues").glob("*.txt")}; en = toutes["en"]; mal = 0
 for l, d in sorted(toutes.items()):

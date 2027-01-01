@@ -31,7 +31,8 @@ class SoundTest {
 
     @Test fun `une durée courte passe tout le programme`() { val s = Synth(Programs.deep, rate, 12.0); val seen = HashSet<Int>(); val b = FloatArray(480); repeat(1199) { s.fill(b, 480); seen += s.stepIndex }; assertEquals(Programs.deep.steps.indices.toSet(), seen) }
 
-    @Test fun `l'amplification remplit sans dépasser`() { fun force(x: FloatArray) = x.map { it * it }.average(); val p = tone(Step(Part.TONE, 2.0, 200.0)); val b = render(p, 1.0, 1.0); assertTrue(b.all { abs(it) <= 1f }); assertTrue(force(b) > force(render(p, 1.0)) * 1.4) }
+    @Test fun `l'amplification remplit sans dépasser`() { fun force(x: FloatArray): Double { return x.map { it * it }.average() }
+        val p = tone(Step(Part.TONE, 2.0, 200.0)); val b = render(p, 1.0, 1.0); assertTrue(b.all { abs(it) <= 1f }); assertTrue(force(b) > force(render(p, 1.0)) * 1.4) }
 
     @Test fun `la puissance va du silence au plein`() { assertEquals(0f, Player.gain(0f)); assertEquals(1f, Player.gain(1f), 1e-6f); var last = 0f; for (i in 1..100) { val g = Player.gain(i / 100f); assertTrue(g > last); last = g } }
 

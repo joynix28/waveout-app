@@ -77,7 +77,7 @@ private enum class Sub { NONE, JOURNAL, AID, SCIENCE, WIDGETS, LOOK, SESSION, SH
 fun MorePage(here: Boolean) {
     var sub by rememberSaveable { mutableStateOf(Sub.NONE) }
     BackHandler(here && sub != Sub.NONE) { sub = Sub.NONE }
-    AnimatedContent(sub, transitionSpec = { val d = if (targetState == Sub.NONE) -1 else 1; (slideInHorizontally(Springs.move()) { it / 5 * d } + fadeIn(Springs.fade())) togetherWith (slideOutHorizontally(Springs.move()) { -it / 5 * d } + fadeOut(Springs.fade())) }, label = "more") { at ->
+    AnimatedContent(sub, transitionSpec = { val d = if (targetState == Sub.NONE) -1 else 1; (slideInHorizontally { it / 5 * d } + fadeIn()) togetherWith (slideOutHorizontally { -it / 5 * d } + fadeOut()) }, label = "more") { at ->
         val back = { sub = Sub.NONE }
         when (at) { Sub.NONE -> Home { sub = it }; Sub.JOURNAL -> Journal(back); Sub.AID -> Aid(back); Sub.SCIENCE -> Science(back); Sub.WIDGETS -> WidgetsPage(back); Sub.LOOK -> LookPage(back); Sub.SESSION -> SessionPage(back); Sub.SHIZUKU -> ShizukuPage(back); Sub.ABOUT -> About(back) }
     }

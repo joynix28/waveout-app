@@ -4,7 +4,6 @@ package io.github.joynix28.waveout.ui
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -45,6 +44,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -77,6 +77,9 @@ fun Page(title: String, sub: String? = null, back: (() -> Unit)? = null, backLab
             }
             content()
         }
+        // L'heure et la batterie restent lisibles quand le contenu passe dessous.
+        val b = MaterialTheme.colorScheme.background
+        Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().height(safe.calculateTopPadding() * 1.35f).background(Brush.verticalGradient(0f to b.copy(alpha = 0.96f), 0.7f to b.copy(alpha = 0.85f), 1f to b.copy(alpha = 0f))))
     }
 }
 private val R_back = io.github.joynix28.waveout.R.drawable.ic_arrow_back
@@ -163,11 +166,11 @@ fun Toggle(title: String, sub: String?, on: Boolean, enabled: Boolean = true, on
 /** Une ligne qui mène ailleurs. */
 @Composable
 fun Line(icon: Int, title: String, sub: String? = null, end: (@Composable () -> Unit)? = null, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).clip(MaterialTheme.shapes.medium).clickable(role = Role.Button, onClick = onClick).padding(vertical = 6.dp, horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+    Surface(onClick = onClick, modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium, color = Color.Transparent) { Row(Modifier.heightIn(min = 64.dp).padding(vertical = 6.dp, horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Badge(icon)
         Column(Modifier.weight(1f).padding(horizontal = 14.dp)) { Text(title, style = MaterialTheme.typography.titleMedium); if (sub != null) Text(sub, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 3, overflow = TextOverflow.Ellipsis) }
         if (end != null) end() else Icon(painterResource(io.github.joynix28.waveout.R.drawable.ic_chevron_right), null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
+    } }
 }
 
 @Composable

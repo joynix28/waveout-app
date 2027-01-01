@@ -49,6 +49,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -106,7 +107,10 @@ fun Clean() {
             }
             val choice: @Composable (Modifier) -> Unit = { m ->
                 Column(m, verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) { listOf(Programs.water, Programs.dust, Programs.full).forEach { x -> Pick(x, x.id == id, Modifier.weight(1f)) { s.program.value = x.id; s.seconds.value = x.seconds; Widgets.refresh(ctx.app) } } }
+                    val three = listOf(Programs.water, Programs.dust, Programs.full); val pick = { x: Program -> s.program.value = x.id; s.seconds.value = x.seconds; Widgets.refresh(ctx.app) }
+                    // En grand texte, l'une sous l'autre : aucun mot n'est coupé.
+                    if (LocalDensity.current.fontScale > 1.3f) three.forEach { x -> Pick(x, x.id == id, Modifier.fillMaxWidth()) { pick(x) } }
+                    else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) { three.forEach { x -> Pick(x, x.id == id, Modifier.weight(1f)) { pick(x) } } }
                     Small(p.name() + " — " + stringResource(p.about))
                 }
             }

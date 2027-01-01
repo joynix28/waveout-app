@@ -39,6 +39,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -65,7 +66,7 @@ fun DropBar(pager: PagerState, glass: Glass, tall: Boolean, modifier: Modifier =
     LaunchedEffect(pager) { var first = true; snapshotFlow { pager.currentPage }.collect { if (!first) haptic.performHapticFeedback(HapticFeedbackType.SegmentTick); first = false } }
     val drag = rememberDraggableState { d -> pager.dispatchRawDelta(d * tabs.size / length.intValue * pager.layoutInfo.pageSize) }
     Box(
-        modifier.glass(glass, 34.dp, c.surfaceContainer.copy(alpha = if (LocalDark.current) 0.55f else 0.6f), c.surfaceContainerHigh)
+        modifier.glass(glass, 34.dp, c.surfaceContainer.copy(alpha = if (LocalDark.current) 0.66f else 0.74f), c.surfaceContainerHigh)
             .onSizeChanged { length.intValue = (if (tall) it.height else it.width).coerceAtLeast(1) }
             .draggable(drag, if (tall) Orientation.Vertical else Orientation.Horizontal, onDragStopped = { v ->
                 val at = pager.currentPage + pager.currentPageOffsetFraction + v / length.intValue * tabs.size * 0.12f
@@ -81,6 +82,8 @@ fun DropBar(pager: PagerState, glass: Glass, tall: Boolean, modifier: Modifier =
             drawPath(p, Brush.linearGradient(listOf(c.primary.copy(alpha = 0.30f), c.primary.copy(alpha = 0.52f)), Offset.Zero, if (tall) Offset(size.width, 0f) else Offset(0f, size.height)))
             drawPath(p, Brush.linearGradient(listOf(Color.White.copy(alpha = 0.75f), Color.White.copy(alpha = 0.05f), c.primary.copy(alpha = 0.5f)), Offset.Zero, if (tall) Offset(size.width, 0f) else Offset(0f, size.height)), style = Stroke(1.4.dp.toPx()))
         }
+        // Cinq noms côte à côte : au-delà d'un certain grossissement ils seraient coupés, l'icône et TalkBack prennent le relais.
+        val small = (LocalDensity.current.fontScale / 1.15f).coerceAtLeast(1f)
         val items: @Composable (Modifier) -> Unit = { m ->
             tabs.forEachIndexed { i, tab ->
                 Column(
@@ -89,7 +92,7 @@ fun DropBar(pager: PagerState, glass: Glass, tall: Boolean, modifier: Modifier =
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
                 ) {
                     Icon(painterResource(tab.icon), null, Modifier.size(24.dp), tint = c.onSurface)
-                    Text(stringResource(tab.name), style = MaterialTheme.typography.labelSmall, color = c.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp, start = 2.dp, end = 2.dp))
+                    Text(stringResource(tab.name), style = MaterialTheme.typography.labelSmall.let { it.copy(fontSize = it.fontSize / small, lineHeight = it.lineHeight / small) }, color = c.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp, start = 2.dp, end = 2.dp))
                 }
             }
         }
