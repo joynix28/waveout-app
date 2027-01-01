@@ -25,7 +25,7 @@ jobs:
         env: { MOT: "${{ secrets.KEY_EXPORT_PASSWORD }}" }
         run: |
           set -euo pipefail; umask 077
-          if [ "${#MOT}" -lt 20 ]; then echo "::error::ajoutez d'abord le secret KEY_EXPORT_PASSWORD, d'au moins 20 caractères"; exit 1; fi
+          if [ "${#MOT}" -lt 20 ] || [[ "$MOT" == *EXPORT* ]]; then echo "::error::ajoutez d'abord le secret KEY_EXPORT_PASSWORD, d'au moins 20 caractères"; exit 1; fi
           pass="$(cat .signing/pass)"; echo "::add-mask::$pass"
           liste="$(keytool -list -v -keystore .signing/ci.p12 -storepass "$pass" 2> /dev/null)"
           nom="$(sed -n 's/^Alias name: //p' <<< "$liste" | head -1)"; [ -n "$nom" ]
