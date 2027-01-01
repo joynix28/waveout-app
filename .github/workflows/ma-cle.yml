@@ -1,0 +1,56 @@
+name: Ma clé de signature
+
+# Se lance à la main seulement (Actions, « Ma clé de signature », Run workflow). Seul qui peut écrire dans le dépôt le peut.
+#   recuperer  remet la clé dans un fichier ZIP chiffré (AES-256), effacé au bout d'un jour
+#   verifier   contrôle que les quatre secrets SIGNING_* ouvrent bien la même clé
+# Le dépôt est public, le fichier l'est donc aussi le temps qu'il existe : tout tient au mot de passe du secret KEY_EXPORT_PASSWORD.
+on:
+  workflow_dispatch:
+    inputs:
+      action: { description: Que faire ?, type: choice, options: [recuperer, verifier], default: recuperer }
+permissions: { contents: read }
+jobs:
+  cle:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - if: inputs.action == 'recuperer'
+        uses: actions/cache/restore@v4
+        with: { path: .signing, key: signing-good, fail-on-cache-miss: true }
+      - name: Chiffrer la clé
+        if: inputs.action == 'recuperer'
+        env: { MOT: "${{ secrets.KEY_EXPORT_PASSWORD }}" }
+        run: |
+          set -euo pipefail; umask 077
+          if [ "${#MOT}" -lt 20 ]; then echo "::error::ajoutez d'abord le secret KEY_EXPORT_PASSWORD, d'au moins 20 caractères"; exit 1; fi
+          pass="$(cat .signing/pass)"; echo "::add-mask::$pass"
+          liste="$(keytool -list -v -keystore .signing/ci.p12 -storepass "$pass" 2> /dev/null)"
+          nom="$(sed -n 's/^Alias name: //p' <<< "$liste" | head -1)"; [ -n "$nom" ]
+          empreinte="$(sed -n 's/^.*SHA256: //p' <<< "$liste" | head -1 | tr -d ': ' | tr 'A-F' 'a-f')"
+          grep -q "$empreinte" .github/signature.txt || { echo "::error::cette clé n'est pas celle des versions publiées"; exit 1; }
+          d="$RUNNER_TEMP/cle"; mkdir -p "$d"
+          cp .signing/ci.p12 "$d/cle-${GITHUB_REPOSITORY#*/}.p12"
+          base64 -w0 .signing/ci.p12 > "$d/SIGNING_KEYSTORE_BASE64.txt"
+          printf %s "$pass" > "$d/SIGNING_STORE_PASSWORD.txt"; printf %s "$nom" > "$d/SIGNING_KEY_ALIAS.txt"; printf %s "$pass" > "$d/SIGNING_KEY_PASSWORD.txt"
+          mkdir -p sortie; (cd "$d" && 7z a -tzip -mem=AES256 -p"$MOT" "$GITHUB_WORKSPACE/sortie/cle-${GITHUB_REPOSITORY#*/}.zip" . > /dev/null)
+          # Jamais publiée si elle s'ouvre sans le mot de passe.
+          if 7z t -p"autre-$RANDOM" sortie/*.zip > /dev/null 2>&1; then rm -rf sortie; echo "::error::le fichier n'est pas chiffré"; exit 1; fi
+          7z t -p"$MOT" sortie/*.zip > /dev/null
+      - if: inputs.action == 'recuperer'
+        uses: actions/upload-artifact@v4
+        with: { name: cle-chiffree, path: sortie/, retention-days: 1, if-no-files-found: error }
+      - name: Vérifier les secrets
+        if: inputs.action == 'verifier'
+        env: { STORE: "${{ secrets.SIGNING_KEYSTORE_BASE64 }}", STORE_PASSWORD: "${{ secrets.SIGNING_STORE_PASSWORD }}", KEY_ALIAS: "${{ secrets.SIGNING_KEY_ALIAS }}", KEY_PASSWORD: "${{ secrets.SIGNING_KEY_PASSWORD }}" }
+        run: |
+          set -euo pipefail; umask 077
+          for s in STORE STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do [ -n "${!s}" ] || { echo "::error::un des quatre secrets manque ($s)"; exit 1; }; done
+          f="$RUNNER_TEMP/k.p12"; base64 -d <<< "$STORE" > "$f" || { echo "::error::SIGNING_KEYSTORE_BASE64 est incomplet"; exit 1; }
+          e="$(keytool -list -v -keystore "$f" -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" 2> /dev/null | sed -n 's/^.*SHA256: //p' | head -1 | tr -d ': ' | tr 'A-F' 'a-f')" || true
+          [ -n "$e" ] || { echo "::error::le mot de passe, le nom ou le fichier de clé ne va pas"; exit 1; }
+          [ "$KEY_PASSWORD" = "$STORE_PASSWORD" ] || { echo "::error::SIGNING_KEY_PASSWORD doit être le même que SIGNING_STORE_PASSWORD"; exit 1; }
+          grep -q "$e" .github/signature.txt || { echo "::error::ce n'est pas la clé des versions publiées"; exit 1; }
+          echo "::notice::Les quatre secrets sont bons."
