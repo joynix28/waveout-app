@@ -96,7 +96,7 @@ private fun Main(asked: MutableState<Int>) {
         }
         Column(Modifier.align(if (tall) Alignment.CenterStart else Alignment.BottomCenter).windowInsetsPadding(WindowInsets.safeDrawing).padding(12.dp).widthIn(max = 520.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (!tall) Mini(playing && small && !now.quiet, glass) { small = false }
-            DropBar(pager, glass, tall, if (tall) Modifier.fillMaxHeight(0.86f) else Modifier.fillMaxWidth())
+            DropBar(pager, glass, tall, if (tall) Modifier.heightIn(max = 460.dp).fillMaxHeight(0.96f) else Modifier.fillMaxWidth())
         }
         if (tall) Box(Modifier.align(Alignment.BottomEnd).windowInsetsPadding(WindowInsets.safeDrawing).padding(20.dp).widthIn(max = 380.dp)) { Mini(playing && small && !now.quiet, glass) { small = false } }
         val shown = playing && !now.quiet && !small

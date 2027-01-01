@@ -38,6 +38,8 @@ Le téléphone joue douze notes et s'écoute avec son micro. Faites une mesure q
 
 ## 15 widgets
 
+<img src="docs/images/fr/widgets.webp" alt="Widgets de WaveOut sur l'écran d'accueil">
+
 Eau express, chrono, programmes, haut-parleurs, puissance, durée, fréquence, semaine, conseil, tableau de bord… Plus deux boutons dans les réglages rapides et quatre raccourcis.
 
 ## Avec Shizuku, si vous voulez

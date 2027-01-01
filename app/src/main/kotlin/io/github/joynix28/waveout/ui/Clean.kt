@@ -102,7 +102,7 @@ fun Clean() {
             val hero: @Composable (Modifier) -> Unit = { m ->
                 Column(m, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     WaterDrop(Modifier.height(230.dp), { 0.72f }, false, { 0f })
-                    BigButton(stringResource(R.string.start) + " · " + clockText(seconds.toFloat()), R.drawable.ic_play_arrow, Modifier.fillMaxWidth()) { start(null, null) }
+                    if (!wide) BigButton(stringResource(R.string.start) + " · " + clockText(seconds.toFloat()), R.drawable.ic_play_arrow, Modifier.fillMaxWidth()) { start(null, null) }
                 }
             }
             val choice: @Composable (Modifier) -> Unit = { m ->
@@ -112,6 +112,8 @@ fun Clean() {
                     if (LocalDensity.current.fontScale > 1.3f) three.forEach { x -> Pick(x, x.id == id, Modifier.fillMaxWidth()) { pick(x) } }
                     else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) { three.forEach { x -> Pick(x, x.id == id, Modifier.weight(1f)) { pick(x) } } }
                     Small(p.name() + " — " + stringResource(p.about))
+                    // En paysage, le bouton reste à l'écran sans défiler.
+                    if (wide) BigButton(stringResource(R.string.start) + " · " + clockText(seconds.toFloat()), R.drawable.ic_play_arrow, Modifier.fillMaxWidth()) { start(null, null) }
                 }
             }
             if (wide) Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) { hero(Modifier.weight(1f)); choice(Modifier.weight(1f)) } else { hero(Modifier.fillMaxWidth()); choice(Modifier.fillMaxWidth()) }

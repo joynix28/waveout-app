@@ -1,5 +1,11 @@
 # Nouveautés
 
+## 2.0.3
+
+- En paysage, le bouton Démarrer est visible tout de suite ; sur tablette, la barre est mieux proportionnée.
+
+Vous venez de la 1.0.0 ? Désinstallez-la d'abord : la signature a changé.
+
 ## 2.0.2
 
 - Plus légère pendant une séance : seul ce qui bouge est redessiné.

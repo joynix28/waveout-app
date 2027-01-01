@@ -75,7 +75,7 @@ for i, t in enumerate(["Téléphone mouillé", "Comment ça marche", "Journal", 
         if find(tr("Retour")) is None: print("pas ouvert du premier coup :", t); tap(t)
         photo(f"7{i}")
         if t == "Widgets":
-            for w in ("Tableau de bord", "Chrono", "Puissance", "Eau express", "Poussière express", "Semaine", "Six programmes", "Haut-parleurs", "Conseil", "Dernière séance", "Mon programme", "Fréquence"):
+            for w in ("Eau express", "Poussière express", "Mon programme", "Six programmes", "Haut-parleurs", "Chrono", "Puissance", "Durée", "Fréquence", "Dernière séance", "Semaine", "Conseil", "Tableau de bord"):
                 if tap(w, tries=4):
                     ok = [x for x in tree().iter("node") if re.match(r"(?i)(add|ajouter)( |$)", x.get("text") or "") and x.get("package") != PKG]
                     if ok: a, b, c, d = map(int, re.findall(r"\d+", ok[-1].get("bounds"))); shell(f"input tap {(a + c) // 2} {(b + d) // 2}"); time.sleep(1.5)

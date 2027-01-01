@@ -38,6 +38,8 @@ The phone plays twelve notes and listens with its own mic. Measure once when it'
 
 ## 15 widgets
 
+<img src="docs/images/en/widgets.webp" alt="WaveOut widgets on the home screen">
+
 Quick water, timer, programs, speakers, power, duration, frequency, week, tip, dashboard… Plus two quick settings tiles and four shortcuts.
 
 ## With Shizuku, if you like
