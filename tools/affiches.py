@@ -22,7 +22,7 @@ def sheet(name, photos, lift=(0, -50, 0)):
     for i, p in enumerate(ps):
         y = 100 + lift[i % len(lift)]; sh = Image.new("RGBA", g.size); ImageDraw.Draw(sh).rounded_rectangle((x + 8, y + 30, x + p.width - 8, y + p.height + 24), 60, (10, 50, 80, 110)); g = Image.alpha_composite(g, sh.filter(ImageFilter.GaussianBlur(28))); g.alpha_composite(p, (x, y)); x += p.width + gap
     m = Image.new("L", g.size); ImageDraw.Draw(m).rounded_rectangle((0, 0, g.width - 1, g.height - 1), 56, 255); o = Image.new("RGBA", g.size); o.paste(g, (0, 0), m); o.save(OUT / f"{name}.webp", quality=86); print(name, o.size)
-sheet("accueil", ["10", "20", "40"]); sheet("reglages", ["11", "12", "42"]); sheet("verifier", ["30", "52", "50"]); sheet("widgets", ["91", "92", "93"]); sheet("nuit", ["80", "81", "60"])
+sheet("accueil", ["10", "20", "40"]); sheet("reglages", ["11", "12", "42"]); sheet("verifier", ["30", "52", "50"]); sheet("widgets", ["91", "92"] + ([] if LANG == "fr" else ["94"])); sheet("nuit", ["80", "81", "60"])
 shop = ROOT / "fastlane/metadata/android" / {"fr": "fr-FR", "en": "en-US"}[LANG] / "images/phoneScreenshots"; shop.mkdir(parents=True, exist_ok=True)
 for old in shop.glob("*.png"): old.unlink()
 for i, p in enumerate(["10", "20", "30", "40", "12", "52", "92", "80"], 1):
