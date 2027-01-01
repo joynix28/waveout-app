@@ -7,7 +7,7 @@ name: Ma clé de signature
 on:
   workflow_dispatch:
     inputs:
-      action: { description: Que faire ?, type: choice, options: [recuperer, verifier], default: recuperer }
+      action: { description: 'Que faire ?', type: choice, options: [recuperer, verifier], default: recuperer }
 permissions: { contents: read }
 jobs:
   cle:
