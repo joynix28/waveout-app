@@ -9,7 +9,7 @@ on:
   push: { branches: ['**'], paths-ignore: ['**.md', 'docs/**', 'fastlane/**'] }
   pull_request:
   workflow_dispatch:
-concurrency: { group: "build-${{ github.ref }}", cancel-in-progress: false }
+concurrency: { group: "build-${{ github.sha }}", cancel-in-progress: false }
 permissions: { contents: read }
 
 jobs:

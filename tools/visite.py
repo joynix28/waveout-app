@@ -16,7 +16,7 @@ def sh(*a, t=60): return subprocess.run(["adb", *a], capture_output=True, text=T
 def shell(c, t=60): return sh("shell", c, t=t)
 def tree():
     for _ in range(3):
-        shell("uiautomator dump /sdcard/u.xml"); s = shell("cat /sdcard/u.xml")
+        shell("rm -f /sdcard/u.xml; uiautomator dump /sdcard/u.xml"); s = shell("cat /sdcard/u.xml")
         if s.startswith("<?xml"): return X.fromstring(s)
         time.sleep(1)
     return X.Element("x")
