@@ -57,7 +57,10 @@ fun tone(l: Float, chroma: Float, hue: Float): Color {
 }
 
 fun scheme(hue: Float, dark: Boolean): ColorScheme {
-    fun p(l: Float) = tone(l, 0.13f, hue); fun s(l: Float) = tone(l, 0.045f, hue); fun t(l: Float) = tone(l, 0.11f, (hue + 70) % 360); fun n(l: Float) = tone(l, 0.012f, hue)
+    fun p(l: Float) = tone(l, 0.13f, hue)
+    fun s(l: Float) = tone(l, 0.045f, hue)
+    fun t(l: Float) = tone(l, 0.11f, (hue + 70) % 360)
+    fun n(l: Float) = tone(l, 0.012f, hue)
     val err = tone(if (dark) 0.8f else 0.52f, 0.17f, 27f)
     return if (dark) darkColorScheme(
         primary = p(0.83f), onPrimary = p(0.27f), primaryContainer = p(0.4f), onPrimaryContainer = p(0.94f), inversePrimary = p(0.5f),

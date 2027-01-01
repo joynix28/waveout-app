@@ -183,7 +183,8 @@ private fun DropletBlock(onUse: (Float) -> Unit) {
 
 @Composable
 private fun Ask(title: String, first: String, number: Boolean, onClose: () -> Unit, onOk: (String) -> Unit) {
-    var t by remember { mutableStateOf(first) }; fun ok() { onOk(t); onClose() }
+    var t by remember { mutableStateOf(first) }
+    fun ok() { onOk(t); onClose() }
     AlertDialog(onClose, { TextButton({ ok() }) { Text(stringResource(R.string.ok)) } }, dismissButton = { TextButton(onClose) { Text(stringResource(R.string.cancel)) } }, title = { Text(title) }, text = {
         OutlinedTextField(t, { t = it.take(40) }, singleLine = true, suffix = if (number) { { Text("Hz") } } else null, keyboardOptions = KeyboardOptions(keyboardType = if (number) KeyboardType.Decimal else KeyboardType.Text, imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = { ok() }))
     })
